@@ -28,7 +28,7 @@ fn is_power_of_two(value: usize): bool {
 }
 
 fn align_down(value: usize, alignment: usize): usize {
-    if !is_power_of_two(alignment) {
+    if not is_power_of_two(alignment) {
         return 0;
     }
     return value & (0 - alignment);
@@ -168,7 +168,7 @@ pub fn init(map: Layout): bool {
     if map.ram_end <= map.ram_start {
         return false;
     }
-    if !is_power_of_two(map.page_size) {
+    if not is_power_of_two(map.page_size) {
         return false;
     }
     ram_start = map.ram_start;
@@ -198,7 +198,7 @@ pub fn init(map: Layout): bool {
 pub fn alloc_page(): usize {
     var index: usize = 0;
     while index < page_count {
-        if !is_used(index) {
+        if not is_used(index) {
             set_used(index, true);
             return page_addr(index);
         }
@@ -232,7 +232,7 @@ pub fn free_page(addr: usize): bool {
     }
 
     const index = page_index(addr);
-    if !is_used(index) {
+    if not is_used(index) {
         return false;
     }
 

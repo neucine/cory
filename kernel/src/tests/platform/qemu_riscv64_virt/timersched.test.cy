@@ -34,8 +34,8 @@ export c("cory_heap_map_virtual_page") fn cory_heap_map_virtual_page(virtual_add
     if phys_page == 0 {
         return 0;
     }
-    if !page_table.map_bootstrap_page(page_table.spec(), virtual_addr as usize, phys_page, vm.rights_kernel_rw()) {
-        if !phys.free_page(phys_page) {
+    if not page_table.map_bootstrap_page(page_table.spec(), virtual_addr as usize, phys_page, vm.rights_kernel_rw()) {
+        if not phys.free_page(phys_page) {
             return 0;
         }
         return 0;
@@ -45,7 +45,7 @@ export c("cory_heap_map_virtual_page") fn cory_heap_map_virtual_page(virtual_add
 }
 
 fn init_traps(): void {
-    if !trap_frame.verify_layout() {
+    if not trap_frame.verify_layout() {
         println("timerschedtest: trap frame layout mismatch");
         panic_mod.panic();
     }
@@ -72,7 +72,7 @@ fn prepare_ready_thread(): void {
     }
     const thread_b_entry = cory_schedtest_thread_b_entry_addr() as usize;
     const thread_b_stack = cory_schedtest_current_sp() as usize;
-    if !context.attach_kernel_context(
+    if not context.attach_kernel_context(
         thread_b_id,
         thread_b_entry,
         thread_b_stack,
@@ -82,15 +82,15 @@ fn prepare_ready_thread(): void {
         println("timerschedtest: attach context failed");
         panic_mod.panic();
     }
-    if !context.save_resume_state(thread_b_id, thread_b_entry, thread_b_stack, kernel_sstatus) {
+    if not context.save_resume_state(thread_b_id, thread_b_entry, thread_b_stack, kernel_sstatus) {
         println("timerschedtest: seed context failed");
         panic_mod.panic();
     }
-    if !trap_context.seed_resume_frame(arch_context, thread_b_entry, thread_b_stack, kernel_sstatus) {
+    if not trap_context.seed_resume_frame(arch_context, thread_b_entry, thread_b_stack, kernel_sstatus) {
         println("timerschedtest: seed frame failed");
         panic_mod.panic();
     }
-    if !scheduler.enqueue(thread_b_id) {
+    if not scheduler.enqueue(thread_b_id) {
         println("timerschedtest: enqueue failed");
         panic_mod.panic();
     }
@@ -100,7 +100,7 @@ fn prepare_ready_thread(): void {
 export c("cory_arch_trap_entry") fn cory_arch_trap_entry(raw_frame: *TrapFrame): void {
     interrupt.mask();
     const frame = trap_frame.diagnostic_from_frame(raw_frame);
-    if !interrupt.complete_timer_irq(frame.scause) {
+    if not interrupt.complete_timer_irq(frame.scause) {
         println("timerschedtest: unexpected trap");
         println("timerschedtest: scause");
         common_console.println_hex(frame.scause);
@@ -112,7 +112,7 @@ export c("cory_arch_trap_entry") fn cory_arch_trap_entry(raw_frame: *TrapFrame):
         panic_mod.panic();
     }
     println("timerschedtest: selected thread b");
-    if !trap_context.schedule_and_restore(raw_frame) {
+    if not trap_context.schedule_and_restore(raw_frame) {
         println("timerschedtest: schedule restore failed");
         if trap_context.status() == trap_context.status_schedule_failed {
             println("timerschedtest: schedule status failed");
@@ -142,7 +142,7 @@ export c("cory_kernel_entry") fn cory_kernel_entry(): void {
     vm_activation.activate_identity_vm(vm.bootstrap_plan(map, page_table.spec()).page_table_root);
     prepare_ready_thread();
     interrupt.init_timer_irq();
-    if !interrupt.program_timer_after_ticks(10000) {
+    if not interrupt.program_timer_after_ticks(10000) {
         println("timerschedtest: program failed");
         panic_mod.panic();
     }

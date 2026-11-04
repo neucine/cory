@@ -11,7 +11,7 @@ extern c("cory_arch_abi_probe_value") fn cory_arch_abi_probe_value(): c_ulong;
 extern c("cory_arch_trigger_test_trap") fn cory_arch_trigger_test_trap(): void;
 
 pub fn init(): void {
-    if !trap_frame.verify_layout() {
+    if not trap_frame.verify_layout() {
         println("restoretest: trap frame layout mismatch");
         panic_mod.panic();
     }

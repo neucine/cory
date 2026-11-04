@@ -123,10 +123,10 @@ fn build_regions_from_owned(layout: Layout): bool {
             return false;
         }
 
-        if !add_region(cursor, start, kind_free_ram) {
+        if not add_region(cursor, start, kind_free_ram) {
             return false;
         }
-        if !add_region(start, end, owned.kind) {
+        if not add_region(start, end, owned.kind) {
             return false;
         }
 
@@ -149,34 +149,34 @@ pub fn rebuild(layout: Layout): bool {
     // canonical map before VM activation so identity mappings keep devices like
     // the boot UART reachable.
     if layout.device_mmio_end > layout.device_mmio_start {
-        if !add_region(layout.device_mmio_start, layout.device_mmio_end, kind_device_mmio) {
+        if not add_region(layout.device_mmio_start, layout.device_mmio_end, kind_device_mmio) {
             return false;
         }
     }
     if layout.device_mmio2_end > layout.device_mmio2_start {
-        if !add_region(layout.device_mmio2_start, layout.device_mmio2_end, kind_device_mmio) {
+        if not add_region(layout.device_mmio2_start, layout.device_mmio2_end, kind_device_mmio) {
             return false;
         }
     }
 
     // Owned ranges can be discovered in subsystem order, not address order.
     // Build a sorted owned list first, then fill every gap as `free_ram`.
-    if !add_owned_region(layout.kernel_load, boot_used.start, kind_kernel_image) {
+    if not add_owned_region(layout.kernel_load, boot_used.start, kind_kernel_image) {
         return false;
     }
-    if !add_owned_region(boot_used.start, phys_used.bitmap_start, kind_boot_allocator) {
+    if not add_owned_region(boot_used.start, phys_used.bitmap_start, kind_boot_allocator) {
         return false;
     }
-    if !add_owned_region(phys_used.bitmap_start, bitmap_end, kind_physical_page_bitmap) {
+    if not add_owned_region(phys_used.bitmap_start, bitmap_end, kind_physical_page_bitmap) {
         return false;
     }
     if heap_used.committed_pages != 0 {
-        if !add_owned_region(heap_used.start, heap_used.end, kind_pre_vm_heap) {
+        if not add_owned_region(heap_used.start, heap_used.end, kind_pre_vm_heap) {
             return false;
         }
     }
     if bootstrap_page_table_end > bootstrap_page_table_start {
-        if !add_owned_region(bootstrap_page_table_start, bootstrap_page_table_end, kind_bootstrap_page_tables) {
+        if not add_owned_region(bootstrap_page_table_start, bootstrap_page_table_end, kind_bootstrap_page_tables) {
             return false;
         }
     }

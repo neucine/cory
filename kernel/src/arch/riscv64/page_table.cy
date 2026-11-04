@@ -108,7 +108,7 @@ fn ensure_child_table(parent_page: usize, entry_index: usize, tables: Spec): usi
         return tables.entries_per_table;
     }
     const entry = encode_table(child);
-    if !vm.write_bootstrap_table_entry(parent_page, entry_index, tables, entry.raw) {
+    if not vm.write_bootstrap_table_entry(parent_page, entry_index, tables, entry.raw) {
         return tables.entries_per_table;
     }
     return vm.bootstrap_table_page_index(child);
@@ -150,17 +150,17 @@ fn ensure_child_table_phys(root_table: usize, parent_table: usize, entry_index: 
     if child == 0 {
         return 0;
     }
-    if !identity_map.map_page(child) {
+    if not identity_map.map_page(child) {
         return 0;
     }
-    if !vm.zero_table_page(child, tables) {
+    if not vm.zero_table_page(child, tables) {
         return 0;
     }
     const entry = encode_table(child);
-    if !vm.write_table_entry(parent_table, entry_index, tables, entry.raw) {
+    if not vm.write_table_entry(parent_table, entry_index, tables, entry.raw) {
         return 0;
     }
-    if !page_table_pages.record_for_root(root_table, child) {
+    if not page_table_pages.record_for_root(root_table, child) {
         return 0;
     }
     return child;
@@ -191,7 +191,7 @@ fn leaf_table_phys_for_virt(root_table: usize, tables: Spec, virt: usize, create
 }
 
 pub fn map_bootstrap_page(tables: Spec, virt: usize, phys: usize, rights: u8): bool {
-    if !vm.validate_page_mapping(virt, phys, rights, tables) {
+    if not vm.validate_page_mapping(virt, phys, rights, tables) {
         return false;
     }
 
@@ -209,13 +209,13 @@ pub fn map_bootstrap_page(tables: Spec, virt: usize, phys: usize, rights: u8): b
 }
 
 pub fn map_user_page(root_table: usize, tables: Spec, virt: usize, phys_addr: usize, rights: u8): bool {
-    if !vm.validate_user_page_mapping(virt, phys_addr, rights, tables) {
+    if not vm.validate_user_page_mapping(virt, phys_addr, rights, tables) {
         return false;
     }
     if root_table == 0 {
         return false;
     }
-    if !vm.is_page_aligned(root_table, tables.page_size) {
+    if not vm.is_page_aligned(root_table, tables.page_size) {
         return false;
     }
 
@@ -232,16 +232,16 @@ pub fn map_user_page(root_table: usize, tables: Spec, virt: usize, phys_addr: us
 }
 
 pub fn map_kernel_page(root_table: usize, tables: Spec, virt: usize, phys_addr: usize, rights: u8): bool {
-    if !vm.validate_page_mapping(virt, phys_addr, rights, tables) {
+    if not vm.validate_page_mapping(virt, phys_addr, rights, tables) {
         return false;
     }
-    if !vm.rights_are_kernel(rights) {
+    if not vm.rights_are_kernel(rights) {
         return false;
     }
     if root_table == 0 {
         return false;
     }
-    if !vm.is_page_aligned(root_table, tables.page_size) {
+    if not vm.is_page_aligned(root_table, tables.page_size) {
         return false;
     }
 
@@ -258,7 +258,7 @@ pub fn map_kernel_page(root_table: usize, tables: Spec, virt: usize, phys_addr: 
 }
 
 pub fn unmap_bootstrap_page(tables: Spec, virt: usize): bool {
-    if !vm.is_page_aligned(virt, tables.page_size) {
+    if not vm.is_page_aligned(virt, tables.page_size) {
         return false;
     }
     const table_page = leaf_table_page_for_virt(tables, virt, false);
@@ -273,13 +273,13 @@ pub fn unmap_bootstrap_page(tables: Spec, virt: usize): bool {
 }
 
 pub fn lookup_user_phys(root_table: usize, tables: Spec, virt: usize): usize {
-    if !vm.is_page_aligned(virt, tables.page_size) {
+    if not vm.is_page_aligned(virt, tables.page_size) {
         return 0;
     }
     if root_table == 0 {
         return 0;
     }
-    if !vm.is_page_aligned(root_table, tables.page_size) {
+    if not vm.is_page_aligned(root_table, tables.page_size) {
         return 0;
     }
 
@@ -306,7 +306,7 @@ pub fn populate_bootstrap_tables(tables: Spec): bool {
         const rights = vm.mapping_request_rights(request_index);
         var offset: usize = 0;
         while offset < size {
-            if !map_bootstrap_page(tables, virt_start + offset, phys_start + offset, rights) {
+            if not map_bootstrap_page(tables, virt_start + offset, phys_start + offset, rights) {
                 return false;
             }
             offset = offset + tables.page_size;

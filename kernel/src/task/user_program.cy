@@ -109,7 +109,7 @@ pub fn find_by_user_name(arch: i32, process_id: usize, addr: usize, len: usize, 
         last_status = UserProgramStatus.invalid_program;
         return invalid_program_id;
     }
-    if !user_memory.validate_user_range(arch, process_id, addr, len, spec) {
+    if not user_memory.validate_user_range(arch, process_id, addr, len, spec) {
         last_status = UserProgramStatus.invalid_user_buffer;
         return invalid_program_id;
     }
@@ -127,7 +127,7 @@ pub fn find_by_user_path(arch: i32, process_id: usize, addr: usize, len: usize, 
         last_status = UserProgramStatus.invalid_program;
         return invalid_program_id;
     }
-    if !user_memory.validate_user_range(arch, process_id, addr, len, spec) {
+    if not user_memory.validate_user_range(arch, process_id, addr, len, spec) {
         last_status = UserProgramStatus.invalid_user_buffer;
         return invalid_program_id;
     }
@@ -195,7 +195,7 @@ pub fn register_prepared(program_id: usize, process_id: usize, thread_id: usize)
         last_status = UserProgramStatus.duplicate_program;
         return false;
     }
-    if !validate_process_thread(process_id, thread_id) {
+    if not validate_process_thread(process_id, thread_id) {
         return false;
     }
     program_ids[used_programs] = program_id;
@@ -319,7 +319,7 @@ pub fn get(program_id: usize): UserProgram {
         }
         index = index + 1;
     }
-    if !saw_program {
+    if not saw_program {
         last_status = UserProgramStatus.invalid_program;
     }
     return empty_program();

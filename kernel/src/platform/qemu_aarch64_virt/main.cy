@@ -43,8 +43,8 @@ export c("cory_heap_map_virtual_page") fn cory_heap_map_virtual_page(virtual_add
     if phys_page == 0 {
         return 0;
     }
-    if !page_table.map_bootstrap_page_for_kind(page_table.spec(), memory_map.kind_kernel_heap_virtual, virtual_addr as usize, phys_page, vm.rights_kernel_rw()) {
-        if !phys.free_page(phys_page) {
+    if not page_table.map_bootstrap_page_for_kind(page_table.spec(), memory_map.kind_kernel_heap_virtual, virtual_addr as usize, phys_page, vm.rights_kernel_rw()) {
+        if not phys.free_page(phys_page) {
             return 0;
         }
         return 0;
@@ -58,7 +58,7 @@ export c("cory_identity_map_page") fn cory_identity_map_page(phys_addr: c_ulong)
     if page_table.lookup_bootstrap_phys(page_table.spec(), page) == page {
         return 1;
     }
-    if !page_table.map_bootstrap_page_for_kind(page_table.spec(), memory_map.kind_free_ram, page, page, vm.rights_kernel_rw()) {
+    if not page_table.map_bootstrap_page_for_kind(page_table.spec(), memory_map.kind_free_ram, page, page, vm.rights_kernel_rw()) {
         return 0;
     }
     flush_kernel_tlb();
@@ -102,19 +102,19 @@ fn prepare_normal_thread(entry_addr: usize, stack_top: usize): usize {
         println("scheduler: normal thread arch context failed");
         panic_mod.panic();
     }
-    if !context.attach_kernel_context(thread_id, entry_addr, stack_top, page_table.arch_id, arch_context) {
+    if not context.attach_kernel_context(thread_id, entry_addr, stack_top, page_table.arch_id, arch_context) {
         println("scheduler: normal thread attach failed");
         panic_mod.panic();
     }
-    if !context.save_resume_state(thread_id, entry_addr, stack_top, kernel_spsr_el1) {
+    if not context.save_resume_state(thread_id, entry_addr, stack_top, kernel_spsr_el1) {
         println("scheduler: normal thread seed failed");
         panic_mod.panic();
     }
-    if !trap_context.seed_resume_frame(arch_context, entry_addr, stack_top, kernel_spsr_el1) {
+    if not trap_context.seed_resume_frame(arch_context, entry_addr, stack_top, kernel_spsr_el1) {
         println("scheduler: normal thread frame seed failed");
         panic_mod.panic();
     }
-    if !scheduler.enqueue(thread_id) {
+    if not scheduler.enqueue(thread_id) {
         println("scheduler: normal thread enqueue failed");
         panic_mod.panic();
     }
@@ -128,12 +128,12 @@ fn prepare_normal_user_thread(active_root: usize): usize {
         println("userspace: normal user prepare failed aarch64");
         panic_mod.panic();
     }
-    if !plan.address_space_switch_supported {
+    if not plan.address_space_switch_supported {
         println("userspace: normal user switch unsupported aarch64");
         panic_mod.panic();
     }
     const user_context = context.get(plan.thread_id);
-    if !trap_context.seed_resume_frame(plan.arch_context_id, plan.entry_addr, plan.stack_pointer, user_context.status_flags) {
+    if not trap_context.seed_resume_frame(plan.arch_context_id, plan.entry_addr, plan.stack_pointer, user_context.status_flags) {
         println("userspace: normal user frame seed failed aarch64");
         panic_mod.panic();
     }
@@ -165,12 +165,12 @@ export c("cory_kernel_entry") fn cory_kernel_entry(): void {
     console.init();
     kernel.print_entry();
     exception.init();
-    if !timer.readable() {
+    if not timer.readable() {
         println("timer: counter unavailable");
         panic_mod.panic();
     }
     println("timer: counter ready");
-    if !timer.deadline_programmable() {
+    if not timer.deadline_programmable() {
         println("timer: deadline unavailable");
         panic_mod.panic();
     }
@@ -187,7 +187,7 @@ export c("cory_kernel_entry") fn cory_kernel_entry(): void {
     normal_thread_b_id = prepare_normal_thread(normal_thread_b_entry_addr() as usize, normal_thread_b_stack_top() as usize);
     println("scheduler: normal thread b ready");
     normal_user_thread_id = prepare_normal_user_thread(vm_plan.page_table_root);
-    if !scheduler.enqueue(normal_user_thread_id) {
+    if not scheduler.enqueue(normal_user_thread_id) {
         println("userspace: normal user enqueue failed aarch64");
         panic_mod.panic();
     }
@@ -195,12 +195,12 @@ export c("cory_kernel_entry") fn cory_kernel_entry(): void {
     vm_activation.activate_identity_vm(vm_plan.page_table_root);
     selftest.run_heap_virtual_tests(map, page_table.spec());
     kernel.print_memory_ready();
-    if !thread.mark_blocked(scheduler.current()) {
+    if not thread.mark_blocked(scheduler.current()) {
         println("scheduler: bootstrap block failed");
         panic_mod.panic();
     }
     tick.set_enabled();
-    if !interrupt.program_timer_after_ticks(tick.interval_ticks(timer.frequency())) {
+    if not interrupt.program_timer_after_ticks(tick.interval_ticks(timer.frequency())) {
         println("tick: scheduler program failed");
         panic_mod.panic();
     }

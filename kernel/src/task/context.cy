@@ -105,7 +105,7 @@ fn index_for_thread(thread_id: usize): usize {
         return max_contexts;
     }
     const context_id = context_ids_by_thread_index[thread_index];
-    if !contexts.contains(context_id) {
+    if not contexts.contains(context_id) {
         return max_contexts;
     }
     const context_index = contexts.index(context_id);
@@ -155,7 +155,7 @@ fn attach_context(thread_id: usize, instruction_pointer: usize, stack_pointer: u
         last_status = ContextStatus.invalid_thread;
         return false;
     }
-    if !arch_is_valid(arch_id) {
+    if not arch_is_valid(arch_id) {
         last_status = ContextStatus.invalid_arch;
         return false;
     }
@@ -167,11 +167,11 @@ fn attach_context(thread_id: usize, instruction_pointer: usize, stack_pointer: u
         last_status = ContextStatus.duplicate_context;
         return false;
     }
-    if !arch_context_is_valid(arch_id, arch_context_id) {
+    if not arch_context_is_valid(arch_id, arch_context_id) {
         last_status = ContextStatus.invalid_arch_context;
         return false;
     }
-    if !set_arch_resume_state(arch_id, arch_context_id, instruction_pointer, stack_pointer, status_flags) {
+    if not set_arch_resume_state(arch_id, arch_context_id, instruction_pointer, stack_pointer, status_flags) {
         last_status = ContextStatus.invalid_arch_context;
         return false;
     }
@@ -219,7 +219,7 @@ pub fn attach_user_context(thread_id: usize, arch_id: i32, arch_context_id: usiz
         last_status = ContextStatus.invalid_stack;
         return false;
     }
-    if !arch_is_valid(arch_id) {
+    if not arch_is_valid(arch_id) {
         last_status = ContextStatus.invalid_arch;
         return false;
     }
@@ -242,7 +242,7 @@ pub fn save_resume_state(thread_id: usize, instruction_pointer: usize, stack_poi
         return false;
     }
     var saved = contexts.values[index];
-    if !set_arch_resume_state(saved.arch_id, saved.arch_context_id, instruction_pointer, stack_pointer, status_flags) {
+    if not set_arch_resume_state(saved.arch_id, saved.arch_context_id, instruction_pointer, stack_pointer, status_flags) {
         last_status = ContextStatus.invalid_arch_context;
         return false;
     }
@@ -275,7 +275,7 @@ pub fn release_for_thread(thread_id: usize): bool {
         return false;
     }
     const saved = contexts.values[index];
-    if !release_arch_context(saved.arch_id, saved.arch_context_id) {
+    if not release_arch_context(saved.arch_id, saved.arch_context_id) {
         last_status = ContextStatus.invalid_arch_context;
         return false;
     }

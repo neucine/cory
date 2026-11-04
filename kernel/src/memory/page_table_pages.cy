@@ -81,13 +81,13 @@ pub fn free_for_root(root: usize): bool {
     var page_index = page_counts[root_index];
     while page_index > 0 {
         page_index = page_index - 1;
-        if !phys.free_page(page_values[page_slot(root_index, page_index)]) {
+        if not phys.free_page(page_values[page_slot(root_index, page_index)]) {
             return false;
         }
         page_values[page_slot(root_index, page_index)] = 0;
     }
     page_counts[root_index] = 0;
-    if !phys.free_page(root) {
+    if not phys.free_page(root) {
         return false;
     }
     root_values[root_index] = 0;

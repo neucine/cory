@@ -18,7 +18,7 @@ pub fn status(): UserLoaderStatus {
 }
 
 pub fn map_page(arch: i32, address_space_id: usize, address_space_capability_id: usize, virt: usize, phys: usize, rights: u8, spec: Spec): bool {
-    if !address_space.capability_can_map_user_page(address_space_capability_id, address_space_id, virt, phys, rights, spec) {
+    if not address_space.capability_can_map_user_page(address_space_capability_id, address_space_id, virt, phys, rights, spec) {
         last_status = UserLoaderStatus.invalid_mapping;
         return false;
     }
@@ -34,7 +34,7 @@ pub fn map_page(arch: i32, address_space_id: usize, address_space_capability_id:
         return false;
     }
 
-    if !mapped {
+    if not mapped {
         last_status = UserLoaderStatus.page_table_update_failed;
         return false;
     }

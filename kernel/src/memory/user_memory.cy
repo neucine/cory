@@ -65,7 +65,7 @@ pub fn write_to_console_from_user(arch: i32, process_id: usize, addr: usize, len
         last_status = UserMemoryStatus.buffer_too_large;
         return 0;
     }
-    if !validate_user_range(arch, process_id, addr, len, spec) {
+    if not validate_user_range(arch, process_id, addr, len, spec) {
         return 0;
     }
     unchecked {
@@ -80,7 +80,7 @@ pub fn write_to_console_from_user(arch: i32, process_id: usize, addr: usize, len
 }
 
 pub fn write_byte_to_user(arch: i32, process_id: usize, addr: usize, value: usize, spec: Spec): bool {
-    if !validate_user_range(arch, process_id, addr, 1, spec) {
+    if not validate_user_range(arch, process_id, addr, 1, spec) {
         return false;
     }
     unchecked {
@@ -119,7 +119,7 @@ fn echo_pending_line(addr: usize, echoed: usize, copied: usize): usize {
 }
 
 pub fn read_line_from_console_to_user(arch: i32, process_id: usize, addr: usize, len: usize, spec: Spec): usize {
-    if !validate_user_range(arch, process_id, addr, len, spec) {
+    if not validate_user_range(arch, process_id, addr, len, spec) {
         return 0;
     }
 
@@ -162,7 +162,7 @@ pub fn read_line_from_console_to_user(arch: i32, process_id: usize, addr: usize,
 }
 
 pub fn read_line_blocking_from_console_to_user(arch: i32, process_id: usize, addr: usize, len: usize, spec: Spec): usize {
-    if !validate_user_range(arch, process_id, addr, len, spec) {
+    if not validate_user_range(arch, process_id, addr, len, spec) {
         return 0;
     }
 

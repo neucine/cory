@@ -94,7 +94,7 @@ fn index_for_id(id: usize): usize {
     if id == invalid_id {
         return max_threads;
     }
-    if !threads.contains(id) {
+    if not threads.contains(id) {
         return max_threads;
     }
     return threads.index(id);
@@ -116,7 +116,7 @@ fn process_capability_authorizes(process_id: usize, process_capability_slot: usi
         last_status = ThreadStatus.capability_object_mismatch;
         return false;
     }
-    if !capability.has_rights(cap_id, CapabilityRights.manage) {
+    if not capability.has_rights(cap_id, CapabilityRights.manage) {
         last_status = ThreadStatus.capability_right_missing;
         return false;
     }
@@ -129,7 +129,7 @@ fn allocate_slot(process_id: usize, process_capability_slot: usize, state: Threa
         last_status = ThreadStatus.table_full;
         return invalid_id;
     }
-    if !process_capability_authorizes(process_id, process_capability_slot) {
+    if not process_capability_authorizes(process_id, process_capability_slot) {
         return invalid_id;
     }
     const object_id = kernel_object.allocate(KernelObjectKind.thread);
@@ -139,7 +139,7 @@ fn allocate_slot(process_id: usize, process_capability_slot: usize, state: Threa
     }
     const capability_id = capability.mint(object_id, CapabilityRights.inspect | CapabilityRights.manage | CapabilityRights.duplicate);
     if capability_id == capability.invalid_id {
-        if !kernel_object.release(object_id) {
+        if not kernel_object.release(object_id) {
             return invalid_id;
         }
         last_status = ThreadStatus.capability_allocation_failed;
@@ -147,10 +147,10 @@ fn allocate_slot(process_id: usize, process_capability_slot: usize, state: Threa
     }
     const capability_slot = capability_space.install(process_id, capability_id);
     if capability_slot == capability_space.invalid_slot {
-        if !capability.release(capability_id) {
+        if not capability.release(capability_id) {
             return invalid_id;
         }
-        if !kernel_object.release(object_id) {
+        if not kernel_object.release(object_id) {
             return invalid_id;
         }
         last_status = ThreadStatus.capability_space_failed;
@@ -158,13 +158,13 @@ fn allocate_slot(process_id: usize, process_capability_slot: usize, state: Threa
     }
     const id = threads.reserve();
     if id == invalid_id {
-        if !capability_space.remove(process_id, capability_slot) {
+        if not capability_space.remove(process_id, capability_slot) {
             return invalid_id;
         }
-        if !capability.release(capability_id) {
+        if not capability.release(capability_id) {
             return invalid_id;
         }
-        if !kernel_object.release(object_id) {
+        if not kernel_object.release(object_id) {
             return invalid_id;
         }
         last_status = ThreadStatus.table_full;
@@ -230,7 +230,7 @@ pub fn mark_ready(id: usize): bool {
 }
 
 pub fn mark_running(id: usize): bool {
-    if !set_state(id, ThreadState.running) {
+    if not set_state(id, ThreadState.running) {
         return false;
     }
     current_id = id;
@@ -269,15 +269,15 @@ pub fn release(id: usize): bool {
         last_status = ThreadStatus.active_thread;
         return false;
     }
-    if !capability_space.remove(entry.process_id, entry.capability_slot) {
+    if not capability_space.remove(entry.process_id, entry.capability_slot) {
         last_status = ThreadStatus.capability_space_failed;
         return false;
     }
-    if !capability.release(entry.capability_id) {
+    if not capability.release(entry.capability_id) {
         last_status = ThreadStatus.invalid_id;
         return false;
     }
-    if !kernel_object.release(entry.object_id) {
+    if not kernel_object.release(entry.object_id) {
         last_status = ThreadStatus.invalid_id;
         return false;
     }

@@ -107,7 +107,7 @@ fn record_matches_bin_program(record_index: usize, program_id: usize): bool {
 }
 
 fn record_id_for_bin_program(program_id: usize): usize {
-    if !archive_valid() {
+    if not archive_valid() {
         return record_none;
     }
     var index: usize = 0;
@@ -259,7 +259,7 @@ fn copy_file_to_user(record_index: usize, out: usize, max_len: usize, offset: us
 }
 
 pub fn find_user_path(path: usize, path_len: usize): usize {
-    if !archive_valid() {
+    if not archive_valid() {
         return record_none;
     }
     var index: usize = 0;

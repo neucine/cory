@@ -17,7 +17,7 @@ pub fn init_vectors(): void {
         println("timerirqtest: expected EL1");
         panic_mod.panic();
     }
-    if !trap_frame.verify_layout() {
+    if not trap_frame.verify_layout() {
         println("timerirqtest: trap frame layout mismatch");
         panic_mod.panic();
     }
@@ -54,7 +54,7 @@ export c("cory_kernel_entry") fn cory_kernel_entry(): void {
     init_vectors();
     interrupt.init_timer_irq();
     const delta = timer.frequency() / 100;
-    if !interrupt.program_timer_after_ticks(delta) {
+    if not interrupt.program_timer_after_ticks(delta) {
         println("timerirqtest: program failed");
         panic_mod.panic();
     }

@@ -32,8 +32,8 @@ export c("cory_heap_map_virtual_page") fn cory_heap_map_virtual_page(virtual_add
     if phys_page == 0 {
         return 0;
     }
-    if !page_table.map_bootstrap_page(page_table.spec(), virtual_addr as usize, phys_page, vm.rights_kernel_rw()) {
-        if !phys.free_page(phys_page) {
+    if not page_table.map_bootstrap_page(page_table.spec(), virtual_addr as usize, phys_page, vm.rights_kernel_rw()) {
+        if not phys.free_page(phys_page) {
             return 0;
         }
         return 0;
@@ -43,7 +43,7 @@ export c("cory_heap_map_virtual_page") fn cory_heap_map_virtual_page(virtual_add
 }
 
 fn init_traps(): void {
-    if !trap_frame.verify_layout() {
+    if not trap_frame.verify_layout() {
         println("userrettest: trap frame layout mismatch");
         panic_mod.panic();
     }
@@ -61,7 +61,7 @@ fn prepare_user_thread(active_root: usize): void {
         println("userrettest: user entry plan failed riscv64");
         panic_mod.panic();
     }
-    if !plan.address_space_switch_supported {
+    if not plan.address_space_switch_supported {
         println("userrettest: user root switch unsupported riscv64");
         panic_mod.panic();
     }
@@ -71,7 +71,7 @@ fn prepare_user_thread(active_root: usize): void {
 }
 
 export c("cory_arch_trap_entry") fn cory_arch_trap_entry(raw_frame: *TrapFrame): void {
-    if !returning_to_user {
+    if not returning_to_user {
         println("userrettest: return to user riscv64");
         returning_to_user = true;
         const user_context = context.get(user_thread_id);

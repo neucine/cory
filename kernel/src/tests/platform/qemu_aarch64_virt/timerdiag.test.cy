@@ -17,7 +17,7 @@ pub fn init_vectors(): void {
         println("timerdiagtest: expected EL1");
         panic_mod.panic();
     }
-    if !trap_frame.verify_layout() {
+    if not trap_frame.verify_layout() {
         println("timerdiagtest: trap frame layout mismatch");
         panic_mod.panic();
     }
@@ -37,11 +37,11 @@ export c("cory_arch_sync_exception_entry") fn cory_arch_sync_exception_entry(raw
 export c("cory_arch_irq_exception_entry") fn cory_arch_irq_exception_entry(raw_frame: *TrapFrame): void {
     interrupt.mask();
     const intid = interrupt.acknowledge();
-    if !interrupt.complete_timer_irq(intid) {
+    if not interrupt.complete_timer_irq(intid) {
         println("timerdiagtest: unexpected interrupt");
         panic_mod.panic();
     }
-    if !tick.diagnostic_enabled() {
+    if not tick.diagnostic_enabled() {
         println("timerdiagtest: diagnostic disabled");
         panic_mod.panic();
     }
@@ -58,7 +58,7 @@ export c("cory_kernel_entry") fn cory_kernel_entry(): void {
     init_vectors();
     interrupt.init_timer_irq();
     const delta = timer.frequency() / 100;
-    if !interrupt.program_timer_after_ticks(delta) {
+    if not interrupt.program_timer_after_ticks(delta) {
         println("timerdiagtest: program failed");
         panic_mod.panic();
     }

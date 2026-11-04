@@ -63,7 +63,7 @@ fn validate_user_path(arch: i32, process_id: usize, path: usize, path_len: usize
         last_status = FsStatus.invalid_user_buffer;
         return false;
     }
-    if !user_memory.validate_user_range(arch, process_id, path, path_len, spec) {
+    if not user_memory.validate_user_range(arch, process_id, path, path_len, spec) {
         last_status = FsStatus.invalid_user_buffer;
         return false;
     }
@@ -75,7 +75,7 @@ fn validate_user_output(arch: i32, process_id: usize, out: usize, max_len: usize
         last_status = FsStatus.invalid_user_buffer;
         return false;
     }
-    if !user_memory.validate_user_range(arch, process_id, out, max_len, spec) {
+    if not user_memory.validate_user_range(arch, process_id, out, max_len, spec) {
         last_status = FsStatus.invalid_user_buffer;
         return false;
     }
@@ -91,10 +91,10 @@ fn record_for_user_path(path: usize, path_len: usize): usize {
 }
 
 pub fn list_to_user(arch: i32, process_id: usize, path: usize, path_len: usize, out: usize, max_len: usize, spec: Spec): usize {
-    if !validate_user_path(arch, process_id, path, path_len, spec) {
+    if not validate_user_path(arch, process_id, path, path_len, spec) {
         return 0;
     }
-    if !validate_user_output(arch, process_id, out, max_len, spec) {
+    if not validate_user_output(arch, process_id, out, max_len, spec) {
         return 0;
     }
 
@@ -112,10 +112,10 @@ pub fn list_to_user(arch: i32, process_id: usize, path: usize, path_len: usize, 
 }
 
 pub fn read_to_user(arch: i32, process_id: usize, path: usize, path_len: usize, out: usize, max_len: usize, spec: Spec): usize {
-    if !validate_user_path(arch, process_id, path, path_len, spec) {
+    if not validate_user_path(arch, process_id, path, path_len, spec) {
         return 0;
     }
-    if !validate_user_output(arch, process_id, out, max_len, spec) {
+    if not validate_user_output(arch, process_id, out, max_len, spec) {
         return 0;
     }
 
@@ -129,7 +129,7 @@ pub fn read_to_user(arch: i32, process_id: usize, path: usize, path_len: usize, 
 }
 
 pub fn open(arch: i32, process_id: usize, path: usize, path_len: usize, spec: Spec): usize {
-    if !validate_user_path(arch, process_id, path, path_len, spec) {
+    if not validate_user_path(arch, process_id, path, path_len, spec) {
         return 0;
     }
 
@@ -141,7 +141,7 @@ pub fn open(arch: i32, process_id: usize, path: usize, path_len: usize, spec: Sp
     var slot: usize = 0;
     while slot < max_fds_per_process {
         const index = table_index(process_id, slot);
-        if index < 32 and !fd_live[index] {
+        if index < 32 and not fd_live[index] {
             fd_live[index] = true;
             fd_record[index] = record_id;
             fd_offset[index] = 0;
@@ -157,11 +157,11 @@ pub fn open(arch: i32, process_id: usize, path: usize, path_len: usize, spec: Sp
 pub fn read_fd_to_user(arch: i32, process_id: usize, fd: usize, out: usize, max_len: usize, spec: Spec): usize {
     const slot = slot_for_fd(fd);
     const index = table_index(process_id, slot);
-    if index >= 32 or !fd_live[index] {
+    if index >= 32 or not fd_live[index] {
         last_status = FsStatus.invalid_fd;
         return 0;
     }
-    if !validate_user_output(arch, process_id, out, max_len, spec) {
+    if not validate_user_output(arch, process_id, out, max_len, spec) {
         return 0;
     }
 
@@ -182,7 +182,7 @@ pub fn bin_program_data_len(program_id: usize): usize {
 pub fn close(process_id: usize, fd: usize): bool {
     const slot = slot_for_fd(fd);
     const index = table_index(process_id, slot);
-    if index >= 32 or !fd_live[index] {
+    if index >= 32 or not fd_live[index] {
         last_status = FsStatus.invalid_fd;
         return false;
     }

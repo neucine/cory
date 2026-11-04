@@ -148,7 +148,7 @@ fn mirror_kernel_mappings(arch: i32, root_table: usize, spec: Spec): bool {
         const kind = vm.mapping_request_kind(request_index);
         var offset: usize = 0;
         while offset < size {
-            if !map_kernel_page(arch, root_table, spec, virt_start + offset, phys_start + offset, rights, kind) {
+            if not map_kernel_page(arch, root_table, spec, virt_start + offset, phys_start + offset, rights, kind) {
                 return false;
             }
             offset = offset + spec.page_size;
@@ -244,7 +244,7 @@ pub fn image_header_is_valid(header_phys: usize): bool {
 }
 
 pub fn image_header_entry_phys(header_phys: usize): usize {
-    if !image_header_is_valid(header_phys) {
+    if not image_header_is_valid(header_phys) {
         return 0;
     }
     unchecked {
@@ -254,7 +254,7 @@ pub fn image_header_entry_phys(header_phys: usize): usize {
 }
 
 pub fn image_header_code_size(header_phys: usize): usize {
-    if !image_header_is_valid(header_phys) {
+    if not image_header_is_valid(header_phys) {
         return 0;
     }
     unchecked {
@@ -264,7 +264,7 @@ pub fn image_header_code_size(header_phys: usize): usize {
 }
 
 pub fn image_header_stack_pages(header_phys: usize): usize {
-    if !image_header_is_valid(header_phys) {
+    if not image_header_is_valid(header_phys) {
         return 0;
     }
     unchecked {
@@ -282,7 +282,7 @@ pub fn init_image_from_header(header_phys: usize): UserImage {
 }
 
 fn prepare_image_thread_with_active_mapping(arch: i32, active_root: usize, spec: Spec, image: UserImage, map_active_pages: bool): UserEntryPlan {
-    if !arch_is_supported(arch) {
+    if not arch_is_supported(arch) {
         return empty_plan(UserEntryStatus.unsupported_arch);
     }
     if image.image_phys == 0 {
@@ -338,10 +338,10 @@ fn prepare_image_thread_with_active_mapping(arch: i32, active_root: usize, spec:
     }
 
     if map_active_pages {
-        if !map_active_user_page(arch, active_root, spec, user_entry_page, entry_page, vm.rights_user_rx()) {
+        if not map_active_user_page(arch, active_root, spec, user_entry_page, entry_page, vm.rights_user_rx()) {
             return empty_plan(UserEntryStatus.active_code_map_failed);
         }
-        if !map_active_user_page(arch, active_root, spec, user_stack_page, user_stack_phys, vm.rights_user_rw()) {
+        if not map_active_user_page(arch, active_root, spec, user_stack_page, user_stack_phys, vm.rights_user_rw()) {
             return empty_plan(UserEntryStatus.active_stack_map_failed);
         }
     }
@@ -350,16 +350,16 @@ fn prepare_image_thread_with_active_mapping(arch: i32, active_root: usize, spec:
     if user_root == 0 {
         return empty_plan(UserEntryStatus.user_root_failed);
     }
-    if !identity_map.map_page(user_root) {
+    if not identity_map.map_page(user_root) {
         return empty_plan(UserEntryStatus.user_root_failed);
     }
-    if !vm.zero_table_page(user_root, spec) {
+    if not vm.zero_table_page(user_root, spec) {
         return empty_plan(UserEntryStatus.user_root_zero_failed);
     }
-    if !page_table_pages.register_root(user_root) {
+    if not page_table_pages.register_root(user_root) {
         return empty_plan(UserEntryStatus.user_root_failed);
     }
-    if !mirror_kernel_mappings(arch, user_root, spec) {
+    if not mirror_kernel_mappings(arch, user_root, spec) {
         return empty_plan(UserEntryStatus.kernel_map_failed);
     }
 
@@ -372,19 +372,19 @@ fn prepare_image_thread_with_active_mapping(arch: i32, active_root: usize, spec:
         return empty_plan(UserEntryStatus.user_process_failed);
     }
     if image.activate_process {
-        if !process.mark_active(user_process) {
+        if not process.mark_active(user_process) {
             return empty_plan(UserEntryStatus.user_process_activate_failed);
         }
     }
 
     const process_info = process.get(user_process);
-    if !process_resources.set_stack_phys(user_process, user_stack_phys) {
+    if not process_resources.set_stack_phys(user_process, user_stack_phys) {
         return empty_plan(UserEntryStatus.user_process_failed);
     }
-    if !user_loader.map_page(arch, user_space, process_info.address_space_capability_id, user_entry_page, entry_page, vm.rights_user_rx(), spec) {
+    if not user_loader.map_page(arch, user_space, process_info.address_space_capability_id, user_entry_page, entry_page, vm.rights_user_rx(), spec) {
         return empty_plan(UserEntryStatus.user_code_map_failed);
     }
-    if !user_loader.map_page(arch, user_space, process_info.address_space_capability_id, user_stack_page, user_stack_phys, vm.rights_user_rw(), spec) {
+    if not user_loader.map_page(arch, user_space, process_info.address_space_capability_id, user_stack_page, user_stack_phys, vm.rights_user_rw(), spec) {
         return empty_plan(UserEntryStatus.user_stack_map_failed);
     }
 
@@ -396,7 +396,7 @@ fn prepare_image_thread_with_active_mapping(arch: i32, active_root: usize, spec:
     if arch_context == context.invalid_arch_context {
         return empty_plan(UserEntryStatus.arch_context_failed);
     }
-    if !context.attach_user_context(user_thread, arch, arch_context) {
+    if not context.attach_user_context(user_thread, arch, arch_context) {
         return empty_plan(UserEntryStatus.attach_context_failed);
     }
 

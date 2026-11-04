@@ -116,12 +116,12 @@ fn zero_page(page_index: usize, spec: Spec): void {
 }
 
 pub fn zero_table_page(table_phys: PhysAddr, spec: Spec): bool {
-    if !is_page_aligned(table_phys, spec.page_size) {
+    if not is_page_aligned(table_phys, spec.page_size) {
         return false;
     }
     var entry_index: usize = 0;
     while entry_index < spec.entries_per_table {
-        if !write_table_entry(table_phys, entry_index, spec, 0) {
+        if not write_table_entry(table_phys, entry_index, spec, 0) {
             return false;
         }
         entry_index = entry_index + 1;
@@ -222,7 +222,7 @@ pub fn rights_has_user(rights: u8): bool {
 }
 
 pub fn rights_are_kernel(rights: u8): bool {
-    return !rights_has_user(rights);
+    return not rights_has_user(rights);
 }
 
 pub fn rights_are_valid(rights: u8): bool {
@@ -240,13 +240,13 @@ pub fn rights_are_valid(rights: u8): bool {
 }
 
 pub fn validate_page_mapping(virt: VirtAddr, phys: PhysAddr, rights: u8, spec: Spec): bool {
-    if !rights_are_valid(rights) {
+    if not rights_are_valid(rights) {
         return false;
     }
-    if !is_page_aligned(virt, spec.page_size) {
+    if not is_page_aligned(virt, spec.page_size) {
         return false;
     }
-    if !is_page_aligned(phys, spec.page_size) {
+    if not is_page_aligned(phys, spec.page_size) {
         return false;
     }
     return true;
@@ -263,7 +263,7 @@ pub fn range_fits(virt: VirtAddr, size: usize): bool {
 }
 
 pub fn is_user_virtual_range(virt: VirtAddr, size: usize, spec: Spec): bool {
-    if !range_fits(virt, size) {
+    if not range_fits(virt, size) {
         return false;
     }
     const end = virt + size;
@@ -274,7 +274,7 @@ pub fn is_user_virtual_range(virt: VirtAddr, size: usize, spec: Spec): bool {
 }
 
 pub fn is_kernel_virtual_range(virt: VirtAddr, size: usize, spec: Spec): bool {
-    if !range_fits(virt, size) {
+    if not range_fits(virt, size) {
         return false;
     }
     const end = virt + size;
@@ -286,17 +286,17 @@ pub fn is_kernel_virtual_range(virt: VirtAddr, size: usize, spec: Spec): bool {
 }
 
 pub fn validate_user_page_mapping(virt: VirtAddr, phys: PhysAddr, rights: u8, spec: Spec): bool {
-    if !validate_page_mapping(virt, phys, rights, spec) {
+    if not validate_page_mapping(virt, phys, rights, spec) {
         return false;
     }
-    if !rights_has_user(rights) {
+    if not rights_has_user(rights) {
         return false;
     }
     return is_user_virtual_range(virt, spec.page_size, spec);
 }
 
 pub fn validate_kernel_page_mapping(virt: VirtAddr, phys: PhysAddr, rights: u8, spec: Spec): bool {
-    if !validate_page_mapping(virt, phys, rights, spec) {
+    if not validate_page_mapping(virt, phys, rights, spec) {
         return false;
     }
     if rights_has_user(rights) {
@@ -337,10 +337,10 @@ fn append_mapping_request(virt_start: VirtAddr, phys_start: PhysAddr, size: usiz
     if size == 0 {
         return false;
     }
-    if !is_page_aligned(size, spec.page_size) {
+    if not is_page_aligned(size, spec.page_size) {
         return false;
     }
-    if !validate_page_mapping(virt_start, phys_start, rights, spec) {
+    if not validate_page_mapping(virt_start, phys_start, rights, spec) {
         return false;
     }
     write_mapping_request(used_mapping_requests, virt_start, phys_start, size, rights, kind);
@@ -393,13 +393,13 @@ pub fn rebuild_bootstrap_mappings(layout: Layout, spec: Spec): bool {
     while index < memory_map.count() {
         const region = memory_map.get(index);
         if memory_map.needs_identity_mapping(region.kind) {
-            if !is_page_aligned(region.start, layout.page_size) {
+            if not is_page_aligned(region.start, layout.page_size) {
                 return false;
             }
-            if !is_page_aligned(region.end, layout.page_size) {
+            if not is_page_aligned(region.end, layout.page_size) {
                 return false;
             }
-            if !append_mapping_request(identity_virtual_for_phys(region.start), region.start, region.end - region.start, rights_for_memory_kind(region.kind), region.kind, spec) {
+            if not append_mapping_request(identity_virtual_for_phys(region.start), region.start, region.end - region.start, rights_for_memory_kind(region.kind), region.kind, spec) {
                 return false;
             }
         }
@@ -412,7 +412,7 @@ pub fn rebuild_bootstrap_mappings(layout: Layout, spec: Spec): bool {
         if heap_size > kernel_heap_virtual_size {
             return false;
         }
-        if !append_mapping_request(kernel_heap_virtual_base_for_spec(spec), heap_used.start, heap_size, rights_kernel_rw(), memory_map.kind_kernel_heap_virtual, spec) {
+        if not append_mapping_request(kernel_heap_virtual_base_for_spec(spec), heap_used.start, heap_size, rights_kernel_rw(), memory_map.kind_kernel_heap_virtual, spec) {
             return false;
         }
         kernel_heap_mapping_count = 1;
@@ -524,7 +524,7 @@ pub fn read_bootstrap_table_entry(page_index: usize, entry_index: usize, spec: S
 }
 
 pub fn write_table_entry(table_phys: PhysAddr, entry_index: usize, spec: Spec, entry_raw: usize): bool {
-    if !is_page_aligned(table_phys, spec.page_size) {
+    if not is_page_aligned(table_phys, spec.page_size) {
         return false;
     }
     if entry_index >= spec.entries_per_table {
@@ -538,7 +538,7 @@ pub fn write_table_entry(table_phys: PhysAddr, entry_index: usize, spec: Spec, e
 }
 
 pub fn read_table_entry(table_phys: PhysAddr, entry_index: usize, spec: Spec): usize {
-    if !is_page_aligned(table_phys, spec.page_size) {
+    if not is_page_aligned(table_phys, spec.page_size) {
         return 0;
     }
     if entry_index >= spec.entries_per_table {

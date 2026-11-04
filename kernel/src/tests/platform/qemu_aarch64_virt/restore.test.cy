@@ -16,7 +16,7 @@ pub fn init(): void {
         println("restoretest: expected EL1");
         panic_mod.panic();
     }
-    if !trap_frame.verify_layout() {
+    if not trap_frame.verify_layout() {
         println("restoretest: trap frame layout mismatch");
         panic_mod.panic();
     }

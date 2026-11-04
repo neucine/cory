@@ -97,7 +97,7 @@ fn commit_page(): bool {
     }
     if page > max_usize - page_size {
         last_status = status_address_overflow;
-        if !phys.free_page(page) {
+        if not phys.free_page(page) {
             return false;
         }
         return false;
@@ -116,7 +116,7 @@ fn commit_page(): bool {
     // to reserving a virtual heap range and map arbitrary physical frames into
     // it instead of requiring contiguous physical pages.
     if page != heap_end {
-        if !phys.free_page(page) {
+        if not phys.free_page(page) {
             last_status = status_non_contiguous_pre_vm_page;
             return false;
         }
@@ -125,7 +125,7 @@ fn commit_page(): bool {
     }
     if heap_end > max_usize - page_size {
         last_status = status_address_overflow;
-        if !phys.free_page(page) {
+        if not phys.free_page(page) {
             return false;
         }
         return false;
@@ -138,7 +138,7 @@ fn commit_page(): bool {
 
 fn ensure_committed(limit: usize): bool {
     while heap_end < limit {
-        if !commit_page() {
+        if not commit_page() {
             return false;
         }
     }
@@ -150,7 +150,7 @@ pub fn allocate(size: usize, alignment: usize): usize {
         last_status = status_zero_size;
         return 0;
     }
-    if !is_power_of_two(alignment) {
+    if not is_power_of_two(alignment) {
         last_status = status_invalid_alignment;
         return 0;
     }
@@ -164,7 +164,7 @@ pub fn allocate(size: usize, alignment: usize): usize {
     }
 
     if committed_pages == 0 {
-        if !commit_page() {
+        if not commit_page() {
             return 0;
         }
     }
@@ -180,7 +180,7 @@ pub fn allocate(size: usize, alignment: usize): usize {
         return 0;
     }
     const end = base + size;
-    if !ensure_committed(end) {
+    if not ensure_committed(end) {
         return 0;
     }
 

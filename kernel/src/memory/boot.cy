@@ -21,7 +21,7 @@ fn is_power_of_two(value: usize): bool {
 }
 
 pub fn align_up(value: usize, alignment: usize): usize {
-    if !is_power_of_two(alignment) {
+    if not is_power_of_two(alignment) {
         return 0;
     }
 

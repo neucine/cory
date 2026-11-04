@@ -71,7 +71,7 @@ pub fn run_process_tests(kernel_space_id: usize, kernel_process_id: usize): void
     if kernel_process.kind != ProcessKind.kernel {
         fail("selftest: process kernel kind");
     }
-    if !kernel_process.active {
+    if not kernel_process.active {
         fail("selftest: process kernel active");
     }
     if kernel_process.address_space_id != kernel_space_id {
@@ -95,7 +95,7 @@ pub fn run_process_tests(kernel_space_id: usize, kernel_process_id: usize): void
     if capability.get(kernel_process.capability_id).object_id != kernel_process.object_id {
         fail("selftest: process kernel capability object");
     }
-    if !capability.has_rights(kernel_process.capability_id, CapabilityRights.inspect | CapabilityRights.manage) {
+    if not capability.has_rights(kernel_process.capability_id, CapabilityRights.inspect | CapabilityRights.manage) {
         fail("selftest: process kernel capability rights");
     }
     if kernel_process.address_space_capability_id == capability.invalid_id {
@@ -107,7 +107,7 @@ pub fn run_process_tests(kernel_space_id: usize, kernel_process_id: usize): void
     if capability.get(kernel_process.address_space_capability_id).object_id != address_space.object_id(kernel_space_id) {
         fail("selftest: process address space capability object");
     }
-    if !capability.has_rights(kernel_process.address_space_capability_id, CapabilityRights.inspect | CapabilityRights.manage) {
+    if not capability.has_rights(kernel_process.address_space_capability_id, CapabilityRights.inspect | CapabilityRights.manage) {
         fail("selftest: process address space capability rights");
     }
     if capability_space.count(kernel_process_id) != 2 {
@@ -119,10 +119,10 @@ pub fn run_process_tests(kernel_space_id: usize, kernel_process_id: usize): void
     if capability_space.get(kernel_process_id, kernel_process.address_space_capability_slot) != kernel_process.address_space_capability_id {
         fail("selftest: process capability slot address space");
     }
-    if !capability_space.has_rights(kernel_process_id, kernel_process.capability_slot, CapabilityRights.inspect | CapabilityRights.manage) {
+    if not capability_space.has_rights(kernel_process_id, kernel_process.capability_slot, CapabilityRights.inspect | CapabilityRights.manage) {
         fail("selftest: process capability slot root rights");
     }
-    if !capability_space.has_rights(kernel_process_id, kernel_process.address_space_capability_slot, CapabilityRights.inspect | CapabilityRights.manage) {
+    if not capability_space.has_rights(kernel_process_id, kernel_process.address_space_capability_slot, CapabilityRights.inspect | CapabilityRights.manage) {
         fail("selftest: process capability slot address rights");
     }
     if capability_space.get(kernel_process_id, 2) != capability.invalid_id {
@@ -154,7 +154,7 @@ pub fn run_process_tests(kernel_space_id: usize, kernel_process_id: usize): void
     if capability_space.count(kernel_process_id) != 3 {
         fail("selftest: process removable cap count");
     }
-    if !capability_space.remove(kernel_process_id, removable_slot) {
+    if not capability_space.remove(kernel_process_id, removable_slot) {
         fail("selftest: process removable cap remove");
     }
     if capability_space.count(kernel_process_id) != 2 {
@@ -166,7 +166,7 @@ pub fn run_process_tests(kernel_space_id: usize, kernel_process_id: usize): void
     if capability_space.status() != CapabilitySpaceStatus.invalid_slot {
         fail("selftest: process removable cap removed status");
     }
-    if !capability.release(removable_capability) {
+    if not capability.release(removable_capability) {
         fail("selftest: process removable cap release");
     }
     const stale_capability = capability.duplicate(kernel_process.capability_id, CapabilityRights.inspect);
@@ -177,7 +177,7 @@ pub fn run_process_tests(kernel_space_id: usize, kernel_process_id: usize): void
     if stale_slot == capability_space.invalid_slot {
         fail("selftest: process stale cap install");
     }
-    if !capability.release(stale_capability) {
+    if not capability.release(stale_capability) {
         fail("selftest: process stale cap release");
     }
     if capability_space.get(kernel_process_id, stale_slot) != capability.invalid_id {
@@ -213,7 +213,7 @@ pub fn run_process_tests(kernel_space_id: usize, kernel_process_id: usize): void
     if process.status() != ProcessStatus.capability_right_missing {
         fail("selftest: process missing manage status");
     }
-    if !capability.release(inspect_capability) {
+    if not capability.release(inspect_capability) {
         fail("selftest: process release inspect cap");
     }
 
@@ -231,10 +231,10 @@ pub fn run_process_tests(kernel_space_id: usize, kernel_process_id: usize): void
     if process.status() != ProcessStatus.capability_object_mismatch {
         fail("selftest: process wrong object status");
     }
-    if !capability.release(other_capability) {
+    if not capability.release(other_capability) {
         fail("selftest: process release other capability");
     }
-    if !kernel_object.release(other_object) {
+    if not kernel_object.release(other_object) {
         fail("selftest: process release other object");
     }
 
@@ -277,36 +277,36 @@ pub fn run_process_tests(kernel_space_id: usize, kernel_process_id: usize): void
     if inactive_process.exit_code != 0 {
         fail("selftest: process inactive exit code");
     }
-    if !process.mark_active(inactive_process_id) {
+    if not process.mark_active(inactive_process_id) {
         fail("selftest: process inactive mark active");
     }
-    if !process.get(inactive_process_id).active {
+    if not process.get(inactive_process_id).active {
         fail("selftest: process inactive active after mark");
     }
-    if !process.mark_inactive(inactive_process_id) {
+    if not process.mark_inactive(inactive_process_id) {
         fail("selftest: process inactive mark inactive");
     }
     if process.get(inactive_process_id).active {
         fail("selftest: process inactive inactive after mark");
     }
-    if !process.mark_exited(inactive_process_id, 17) {
+    if not process.mark_exited(inactive_process_id, 17) {
         fail("selftest: process inactive mark exited");
     }
     const exited_process = process.get(inactive_process_id);
     if exited_process.active {
         fail("selftest: process exited active flag");
     }
-    if !exited_process.exited {
+    if not exited_process.exited {
         fail("selftest: process exited flag");
     }
     if exited_process.exit_code != 17 {
         fail("selftest: process exited code");
     }
-    if !process.mark_active(inactive_process_id) {
+    if not process.mark_active(inactive_process_id) {
         fail("selftest: process exited reactivate");
     }
     const reactivated_process = process.get(inactive_process_id);
-    if !reactivated_process.active {
+    if not reactivated_process.active {
         fail("selftest: process reactivated active flag");
     }
     if reactivated_process.exited {
@@ -315,7 +315,7 @@ pub fn run_process_tests(kernel_space_id: usize, kernel_process_id: usize): void
     if reactivated_process.exit_code != 0 {
         fail("selftest: process reactivated exit code");
     }
-    if !process.mark_inactive(inactive_process_id) {
+    if not process.mark_inactive(inactive_process_id) {
         fail("selftest: process reactivated mark inactive");
     }
     if process.wait_exit_code(inactive_process_id) != 0 {
@@ -339,7 +339,7 @@ pub fn run_process_tests(kernel_space_id: usize, kernel_process_id: usize): void
     if capability_space.get(inactive_process_id, inactive_process.address_space_capability_slot) != inactive_process.address_space_capability_id {
         fail("selftest: process inactive address cap slot");
     }
-    if !process.release(inactive_process_id) {
+    if not process.release(inactive_process_id) {
         fail("selftest: process release inactive");
     }
     if process.count() != 1 {
@@ -374,7 +374,7 @@ pub fn run_process_tests(kernel_space_id: usize, kernel_process_id: usize): void
     if reaped_process_id == process.invalid_id {
         fail("selftest: process reap create");
     }
-    if !process.mark_exited(reaped_process_id, 23) {
+    if not process.mark_exited(reaped_process_id, 23) {
         fail("selftest: process reap mark exited");
     }
     if process.wait_exit_code(reaped_process_id) != 23 {
@@ -447,10 +447,10 @@ pub fn run_thread_tests(kernel_process_id: usize, kernel_thread_id: usize, arch:
     if capability.get(kernel_thread.capability_id).object_id != kernel_thread.object_id {
         fail("selftest: thread kernel capability object");
     }
-    if !capability.has_rights(kernel_thread.capability_id, CapabilityRights.inspect | CapabilityRights.manage) {
+    if not capability.has_rights(kernel_thread.capability_id, CapabilityRights.inspect | CapabilityRights.manage) {
         fail("selftest: thread kernel capability rights");
     }
-    if !context.has_context(kernel_thread_id) {
+    if not context.has_context(kernel_thread_id) {
         fail("selftest: thread kernel context");
     }
     if context.has_context(thread.invalid_id) {
@@ -460,7 +460,7 @@ pub fn run_thread_tests(kernel_process_id: usize, kernel_thread_id: usize, arch:
         fail("selftest: thread invalid context get");
     }
     const kernel_context = context.get(kernel_thread_id);
-    if !kernel_context.initialized {
+    if not kernel_context.initialized {
         fail("selftest: thread kernel context initialized");
     }
     if kernel_context.id == context.invalid_id {
@@ -479,7 +479,7 @@ pub fn run_thread_tests(kernel_process_id: usize, kernel_thread_id: usize, arch:
         fail("selftest: thread kernel arch context id");
     }
     if arch == page_table.arch_aarch64 {
-        if !aarch64_context.is_live(kernel_context.arch_context_id) {
+        if not aarch64_context.is_live(kernel_context.arch_context_id) {
             fail("selftest: thread kernel aarch64 arch context live");
         }
         if aarch64_context.owner_thread_id(kernel_context.arch_context_id) != kernel_thread_id {
@@ -496,7 +496,7 @@ pub fn run_thread_tests(kernel_process_id: usize, kernel_thread_id: usize, arch:
         }
     }
     if arch == page_table.arch_riscv64 {
-        if !riscv64_context.is_live(kernel_context.arch_context_id) {
+        if not riscv64_context.is_live(kernel_context.arch_context_id) {
             fail("selftest: thread kernel riscv64 arch context live");
         }
         if riscv64_context.owner_thread_id(kernel_context.arch_context_id) != kernel_thread_id {
@@ -513,7 +513,7 @@ pub fn run_thread_tests(kernel_process_id: usize, kernel_thread_id: usize, arch:
         }
     }
 
-    if !user_entry_mod.asm_image_header_constants_match() {
+    if not user_entry_mod.asm_image_header_constants_match() {
         fail("selftest: user image asm header constants");
     }
     const user_image_entry = vm.user_virtual_base_for_spec(spec) + spec.page_size;
@@ -537,7 +537,7 @@ pub fn run_thread_tests(kernel_process_id: usize, kernel_thread_id: usize, arch:
         fail("selftest: user image raw activation");
     }
     const init_user_image = user_entry_mod.init_image_from_entry(user_image_entry);
-    if !init_user_image.activate_process {
+    if not init_user_image.activate_process {
         fail("selftest: user image init activation");
     }
     const bad_header_entry_image = user_entry_mod.image_from_parts(user_image_entry, user_image_entry + 16, user_entry_mod.image_header_size, spec.page_size, 1, false);
@@ -579,13 +579,13 @@ pub fn run_thread_tests(kernel_process_id: usize, kernel_thread_id: usize, arch:
     if thread.status() != ThreadStatus.capability_right_missing {
         fail("selftest: thread missing manage status");
     }
-    if !capability_space.remove(kernel_process_id, inspect_slot) {
+    if not capability_space.remove(kernel_process_id, inspect_slot) {
         fail("selftest: thread inspect cap remove");
     }
     if capability_space.count(kernel_process_id) != 3 {
         fail("selftest: thread inspect cap removed count");
     }
-    if !capability.release(inspect_capability) {
+    if not capability.release(inspect_capability) {
         fail("selftest: thread release inspect cap");
     }
 
@@ -630,7 +630,7 @@ pub fn run_thread_tests(kernel_process_id: usize, kernel_thread_id: usize, arch:
     if capability_space.get(user_process_id, user_process.address_space_capability_slot) != user_process.address_space_capability_id {
         fail("selftest: thread user process address cap installed");
     }
-    if !capability.has_rights(user_process.address_space_capability_id, CapabilityRights.inspect | CapabilityRights.map) {
+    if not capability.has_rights(user_process.address_space_capability_id, CapabilityRights.inspect | CapabilityRights.map) {
         fail("selftest: thread user process address cap rights");
     }
     if capability.has_rights(user_process.address_space_capability_id, CapabilityRights.manage) {
@@ -641,7 +641,7 @@ pub fn run_thread_tests(kernel_process_id: usize, kernel_thread_id: usize, arch:
     if user_payload == 0 {
         fail("selftest: thread user payload alloc");
     }
-    if !user_loader.map_page(arch, user_space_id, user_process.address_space_capability_id, user_entry, user_payload, vm.rights_user_rw(), spec) {
+    if not user_loader.map_page(arch, user_space_id, user_process.address_space_capability_id, user_entry, user_payload, vm.rights_user_rw(), spec) {
         fail("selftest: thread user loader map");
     }
     if user_loader.status() != UserLoaderStatus.ok {
@@ -650,7 +650,7 @@ pub fn run_thread_tests(kernel_process_id: usize, kernel_thread_id: usize, arch:
     if user_loader.lookup_phys(arch, user_space_id, user_entry, spec) != user_payload {
         fail("selftest: thread user loader lookup");
     }
-    if !user_memory.validate_user_range(arch, user_process_id, user_entry, 16, spec) {
+    if not user_memory.validate_user_range(arch, user_process_id, user_entry, 16, spec) {
         fail("selftest: user memory validate mapped range");
     }
     if user_memory.status() != UserMemoryStatus.ok {
@@ -791,7 +791,7 @@ pub fn run_thread_tests(kernel_process_id: usize, kernel_thread_id: usize, arch:
     if user_program.status() != UserProgramStatus.invalid_thread {
         fail("selftest: user program wrong thread process status");
     }
-    if !user_program.register_prepared(7, user_process_id, user_thread_id) {
+    if not user_program.register_prepared(7, user_process_id, user_thread_id) {
         fail("selftest: user program register");
     }
     if user_program.count() != 1 {
@@ -816,7 +816,7 @@ pub fn run_thread_tests(kernel_process_id: usize, kernel_thread_id: usize, arch:
     if user_program.status() != UserProgramStatus.invalid_program {
         fail("selftest: user program missing status");
     }
-    if !process.mark_active(user_process_id) {
+    if not process.mark_active(user_process_id) {
         fail("selftest: user program mark active");
     }
     if user_program.get(7).program_id != user_program.invalid_program_id {
@@ -825,10 +825,10 @@ pub fn run_thread_tests(kernel_process_id: usize, kernel_thread_id: usize, arch:
     if user_program.status() != UserProgramStatus.active_process {
         fail("selftest: user program active process status");
     }
-    if !process.mark_inactive(user_process_id) {
+    if not process.mark_inactive(user_process_id) {
         fail("selftest: user program mark inactive");
     }
-    if !thread.mark_blocked(user_thread_id) {
+    if not thread.mark_blocked(user_thread_id) {
         fail("selftest: user program mark blocked");
     }
     if user_program.get(7).program_id != user_program.invalid_program_id {
@@ -837,7 +837,7 @@ pub fn run_thread_tests(kernel_process_id: usize, kernel_thread_id: usize, arch:
     if user_program.status() != UserProgramStatus.invalid_thread {
         fail("selftest: user program blocked thread status");
     }
-    if !thread.mark_ready(user_thread_id) {
+    if not thread.mark_ready(user_thread_id) {
         fail("selftest: user program restore ready");
     }
     user_program.init();
@@ -845,11 +845,11 @@ pub fn run_thread_tests(kernel_process_id: usize, kernel_thread_id: usize, arch:
     if user_arch_context == context.invalid_arch_context {
         fail("selftest: thread user arch context allocate");
     }
-    if !context.attach_user_context(user_thread_id, arch, user_arch_context) {
+    if not context.attach_user_context(user_thread_id, arch, user_arch_context) {
         fail("selftest: thread user context attach");
     }
     const user_context = context.get(user_thread_id);
-    if !user_context.initialized {
+    if not user_context.initialized {
         fail("selftest: thread user context initialized");
     }
     if user_context.thread_id != user_thread_id {
@@ -911,7 +911,7 @@ pub fn run_thread_tests(kernel_process_id: usize, kernel_thread_id: usize, arch:
 }
 
 pub fn run_scheduler_tests(kernel_process_id: usize, kernel_thread_id: usize): void {
-    if !syscall.asm_numbers_match() {
+    if not syscall.asm_numbers_match() {
         fail("selftest: syscall asm numbers");
     }
     if syscall.from_number(syscall.number_scheduler_yield_current) != SyscallOp.scheduler_yield_current {
@@ -1286,11 +1286,11 @@ pub fn run_scheduler_tests(kernel_process_id: usize, kernel_thread_id: usize): v
     if ready_arch_context == context.invalid_arch_context {
         fail("selftest: scheduler ready arch context allocate");
     }
-    if !context.attach_kernel_context(ready_thread, 0x1000, 0x2000, arch, ready_arch_context) {
+    if not context.attach_kernel_context(ready_thread, 0x1000, 0x2000, arch, ready_arch_context) {
         fail("selftest: scheduler ready context attach");
     }
     const ready_context = context.get(ready_thread);
-    if !ready_context.initialized {
+    if not ready_context.initialized {
         fail("selftest: scheduler ready context initialized");
     }
     if ready_context.id == context.invalid_id {
@@ -1330,11 +1330,11 @@ pub fn run_scheduler_tests(kernel_process_id: usize, kernel_thread_id: usize): v
             fail("selftest: scheduler riscv64 ready context flags");
         }
     }
-    if !context.save_resume_state(ready_thread, 0x7000, 0x8000, 0x9000) {
+    if not context.save_resume_state(ready_thread, 0x7000, 0x8000, 0x9000) {
         fail("selftest: scheduler save resume");
     }
     const ready_resume = context.get_resume_state(ready_thread);
-    if !ready_resume.valid {
+    if not ready_resume.valid {
         fail("selftest: scheduler ready resume valid");
     }
     if ready_resume.instruction_pointer != 0x7000 {
@@ -1403,7 +1403,7 @@ pub fn run_scheduler_tests(kernel_process_id: usize, kernel_thread_id: usize): v
     if thread.get(ready_thread).state != ThreadState.ready {
         fail("selftest: scheduler ready thread state");
     }
-    if !scheduler.enqueue(ready_thread) {
+    if not scheduler.enqueue(ready_thread) {
         fail("selftest: scheduler enqueue ready");
     }
     if scheduler.count() != 1 {
@@ -1422,7 +1422,7 @@ pub fn run_scheduler_tests(kernel_process_id: usize, kernel_thread_id: usize): v
     if front_thread == thread.invalid_id {
         fail("selftest: scheduler front thread create");
     }
-    if !scheduler.enqueue_front(front_thread) {
+    if not scheduler.enqueue_front(front_thread) {
         fail("selftest: scheduler enqueue front");
     }
     if scheduler.count() != 2 {
@@ -1437,7 +1437,7 @@ pub fn run_scheduler_tests(kernel_process_id: usize, kernel_thread_id: usize): v
     if scheduler.count() != 1 {
         fail("selftest: scheduler front count after dequeue");
     }
-    if !thread.mark_dead(front_thread) {
+    if not thread.mark_dead(front_thread) {
         fail("selftest: scheduler front cleanup");
     }
 
@@ -1449,7 +1449,7 @@ pub fn run_scheduler_tests(kernel_process_id: usize, kernel_thread_id: usize): v
         fail("selftest: scheduler schedule current");
     }
     const selected_resume = context.get_resume_state(scheduled);
-    if !selected_resume.valid {
+    if not selected_resume.valid {
         fail("selftest: scheduler selected resume valid");
     }
     if selected_resume.instruction_pointer != 0x7000 {
@@ -1524,7 +1524,7 @@ pub fn run_scheduler_tests(kernel_process_id: usize, kernel_thread_id: usize): v
     if tail_thread == thread.invalid_id {
         fail("selftest: scheduler front-save tail create");
     }
-    if !scheduler.enqueue(tail_thread) {
+    if not scheduler.enqueue(tail_thread) {
         fail("selftest: scheduler front-save enqueue tail");
     }
     const front_saved = scheduler.schedule_next_saving_current_to_front(0xa100, 0xb100, 0xc100);
@@ -1555,7 +1555,7 @@ pub fn run_scheduler_tests(kernel_process_id: usize, kernel_thread_id: usize): v
     if removed_tail != tail_thread {
         fail("selftest: scheduler front-save tail dequeue");
     }
-    if !thread.mark_dead(tail_thread) {
+    if not thread.mark_dead(tail_thread) {
         fail("selftest: scheduler front-save tail cleanup");
     }
 
@@ -1570,7 +1570,7 @@ pub fn run_scheduler_tests(kernel_process_id: usize, kernel_thread_id: usize): v
         fail("selftest: scheduler block previous");
     }
     const blocked_resume = context.get_resume_state(kernel_thread_id);
-    if !blocked_resume.valid {
+    if not blocked_resume.valid {
         fail("selftest: scheduler blocked resume valid");
     }
     if blocked_resume.instruction_pointer != 0xd000 {
@@ -1585,10 +1585,10 @@ pub fn run_scheduler_tests(kernel_process_id: usize, kernel_thread_id: usize): v
     if scheduler.count() != 0 {
         fail("selftest: scheduler block switch count");
     }
-    if !thread.mark_ready(kernel_thread_id) {
+    if not thread.mark_ready(kernel_thread_id) {
         fail("selftest: scheduler unblock kernel");
     }
-    if !scheduler.enqueue(kernel_thread_id) {
+    if not scheduler.enqueue(kernel_thread_id) {
         fail("selftest: scheduler enqueue unblocked kernel");
     }
     const restored_kernel = scheduler.schedule_next();
@@ -1612,7 +1612,7 @@ pub fn run_scheduler_tests(kernel_process_id: usize, kernel_thread_id: usize): v
     if scheduler.count() != 0 {
         fail("selftest: scheduler count after dequeue");
     }
-    if !scheduler.set_current(dequeued) {
+    if not scheduler.set_current(dequeued) {
         fail("selftest: scheduler set current ready");
     }
     if scheduler.current() != dequeued {
@@ -1621,7 +1621,7 @@ pub fn run_scheduler_tests(kernel_process_id: usize, kernel_thread_id: usize): v
     if thread.get(dequeued).state != ThreadState.running {
         fail("selftest: scheduler current state");
     }
-    if !thread.mark_blocked(dequeued) {
+    if not thread.mark_blocked(dequeued) {
         fail("selftest: scheduler mark blocked");
     }
     if scheduler.enqueue(dequeued) {
@@ -1636,14 +1636,14 @@ pub fn run_scheduler_tests(kernel_process_id: usize, kernel_thread_id: usize): v
     if scheduler.status() != SchedulerStatus.not_ready {
         fail("selftest: scheduler save blocked current status");
     }
-    if !thread.mark_dead(dequeued) {
+    if not thread.mark_dead(dequeued) {
         fail("selftest: scheduler mark dead");
     }
     const dead_thread = thread.create_kernel_ready(kernel_process_id, process.get(kernel_process_id).capability_slot);
     if dead_thread == thread.invalid_id {
         fail("selftest: scheduler dead thread create");
     }
-    if !thread.mark_dead(dead_thread) {
+    if not thread.mark_dead(dead_thread) {
         fail("selftest: scheduler dead thread mark");
     }
     const dead_arch_context = allocate_arch_context(arch, dead_thread);
@@ -1700,7 +1700,7 @@ pub fn run_scheduler_tests(kernel_process_id: usize, kernel_thread_id: usize): v
     if scheduler.status() != SchedulerStatus.not_ready {
         fail("selftest: scheduler enqueue dead status");
     }
-    if !scheduler.set_current(kernel_thread_id) {
+    if not scheduler.set_current(kernel_thread_id) {
         fail("selftest: scheduler restore current");
     }
     const exiting_thread = thread.create_kernel_ready(kernel_process_id, process.get(kernel_process_id).capability_slot);
@@ -1711,10 +1711,10 @@ pub fn run_scheduler_tests(kernel_process_id: usize, kernel_thread_id: usize): v
     if exit_target_thread == thread.invalid_id {
         fail("selftest: scheduler exit target create");
     }
-    if !scheduler.set_current(exiting_thread) {
+    if not scheduler.set_current(exiting_thread) {
         fail("selftest: scheduler set exiting current");
     }
-    if !scheduler.enqueue(exit_target_thread) {
+    if not scheduler.enqueue(exit_target_thread) {
         fail("selftest: scheduler enqueue exit target");
     }
     if scheduler.exit_current() != exit_target_thread {
@@ -1729,10 +1729,10 @@ pub fn run_scheduler_tests(kernel_process_id: usize, kernel_thread_id: usize): v
     if scheduler.current() != exit_target_thread {
         fail("selftest: scheduler exit current target");
     }
-    if !thread.mark_dead(exit_target_thread) {
+    if not thread.mark_dead(exit_target_thread) {
         fail("selftest: scheduler exit target cleanup");
     }
-    if !scheduler.set_current(kernel_thread_id) {
+    if not scheduler.set_current(kernel_thread_id) {
         fail("selftest: scheduler restore after exit");
     }
     const saved_empty_current = scheduler.schedule_next_saving_current(4, 5, 6);

@@ -229,7 +229,7 @@ fn path_has_bin_prefix(addr: usize, len: usize): bool {
 }
 
 pub fn path_to_program_id(addr: usize, len: usize): usize {
-    if !path_has_bin_prefix(addr, len) {
+    if not path_has_bin_prefix(addr, len) {
         return invalid_program_id;
     }
     return name_to_program_id(addr + bin_prefix_len, len - bin_prefix_len);

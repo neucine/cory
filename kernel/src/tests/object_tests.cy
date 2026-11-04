@@ -40,7 +40,7 @@ pub fn run_kernel_object_tests(): void {
         fail("selftest: object count after allocate");
     }
     const object = kernel_object.get(address_space_object);
-    if !object.live {
+    if not object.live {
         fail("selftest: object live");
     }
     if object.kind != KernelObjectKind.address_space {
@@ -49,19 +49,19 @@ pub fn run_kernel_object_tests(): void {
     if object.ref_count != 1 {
         fail("selftest: object initial refcount");
     }
-    if !kernel_object.retain(address_space_object) {
+    if not kernel_object.retain(address_space_object) {
         fail("selftest: object retain");
     }
     if kernel_object.get(address_space_object).ref_count != 2 {
         fail("selftest: object retain refcount");
     }
-    if !kernel_object.release(address_space_object) {
+    if not kernel_object.release(address_space_object) {
         fail("selftest: object release retain");
     }
     if kernel_object.get(address_space_object).ref_count != 1 {
         fail("selftest: object release refcount");
     }
-    if !kernel_object.release(address_space_object) {
+    if not kernel_object.release(address_space_object) {
         fail("selftest: object final release");
     }
     if kernel_object.get(address_space_object).live {
@@ -110,16 +110,16 @@ pub fn run_capability_tests(): void {
     if kernel_object.get(object_id).ref_count != 2 {
         fail("selftest: capability mint retain");
     }
-    if !capability.has_rights(root_cap, CapabilityRights.read | CapabilityRights.write) {
+    if not capability.has_rights(root_cap, CapabilityRights.read | CapabilityRights.write) {
         fail("selftest: capability has rw");
     }
     if capability.has_rights(root_cap, CapabilityRights.execute) {
         fail("selftest: capability lacks execute");
     }
-    if !capability.can_transfer(root_cap) {
+    if not capability.can_transfer(root_cap) {
         fail("selftest: capability transfer right");
     }
-    if !capability.can_duplicate(root_cap) {
+    if not capability.can_duplicate(root_cap) {
         fail("selftest: capability duplicate right");
     }
 
@@ -146,7 +146,7 @@ pub fn run_capability_tests(): void {
         fail("selftest: capability duplicate retain");
     }
 
-    if !capability.release(read_cap) {
+    if not capability.release(read_cap) {
         fail("selftest: capability release duplicate");
     }
     if capability.get(read_cap).live {
@@ -155,7 +155,7 @@ pub fn run_capability_tests(): void {
     if kernel_object.get(object_id).ref_count != 2 {
         fail("selftest: capability release refcount");
     }
-    if !capability.release(root_cap) {
+    if not capability.release(root_cap) {
         fail("selftest: capability release root");
     }
     if capability.get(root_cap).live {
@@ -173,7 +173,7 @@ pub fn run_capability_tests(): void {
     if kernel_object.get(object_id).ref_count != 1 {
         fail("selftest: capability object base refcount");
     }
-    if !kernel_object.release(object_id) {
+    if not kernel_object.release(object_id) {
         fail("selftest: capability object release");
     }
     if kernel_object.is_live(object_id) {

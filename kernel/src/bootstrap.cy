@@ -75,33 +75,33 @@ fn allocate_arch_context(page_table_arch: i32, thread_id: usize): usize {
 pub fn prepare_memory(map: Layout, page_tables: Spec, page_table_arch: i32): void {
     boot_memory.init(map.ram_end, map.page_size);
     selftest.run_boot_tests(map);
-    if !phys.init(map) {
+    if not phys.init(map) {
         panic_mod.panic();
     }
     selftest.run_phys_tests(map);
     heap.init(map);
     selftest.run_heap_tests(map);
-    if !memory_map.rebuild(map) {
+    if not memory_map.rebuild(map) {
         panic_mod.panic();
     }
-    if !vm.rebuild_bootstrap_mappings(map, page_tables) {
+    if not vm.rebuild_bootstrap_mappings(map, page_tables) {
         panic_mod.panic();
     }
-    if !vm.allocate_bootstrap_page_tables(map, page_tables) {
+    if not vm.allocate_bootstrap_page_tables(map, page_tables) {
         panic_mod.panic();
     }
-    if !vm.clear_bootstrap_page_tables(page_tables) {
+    if not vm.clear_bootstrap_page_tables(page_tables) {
         panic_mod.panic();
     }
     // Reserving page-table storage changes the owned memory map. Rebuild both
     // the canonical map and the derived identity requests before population.
-    if !memory_map.rebuild(map) {
+    if not memory_map.rebuild(map) {
         panic_mod.panic();
     }
-    if !vm.rebuild_bootstrap_mappings(map, page_tables) {
+    if not vm.rebuild_bootstrap_mappings(map, page_tables) {
         panic_mod.panic();
     }
-    if !populate_bootstrap_page_tables(page_tables, page_table_arch) {
+    if not populate_bootstrap_page_tables(page_tables, page_table_arch) {
         panic_mod.panic();
     }
     selftest.run_memory_map_tests(map);
@@ -130,10 +130,10 @@ pub fn prepare_memory(map: Layout, page_tables: Spec, page_table_arch: i32): voi
     if kernel_arch_context == context.invalid_arch_context {
         panic_mod.panic();
     }
-    if !context.attach_kernel_context(kernel_thread, 0, 0, page_table_arch, kernel_arch_context) {
+    if not context.attach_kernel_context(kernel_thread, 0, 0, page_table_arch, kernel_arch_context) {
         panic_mod.panic();
     }
-    if !scheduler.set_current(kernel_thread) {
+    if not scheduler.set_current(kernel_thread) {
         panic_mod.panic();
     }
     selftest.run_thread_tests(kernel_process, kernel_thread, page_table_arch, page_tables);
@@ -156,13 +156,13 @@ pub fn prepare_memory(map: Layout, page_tables: Spec, page_table_arch: i32): voi
     if final_kernel_arch_context == context.invalid_arch_context {
         panic_mod.panic();
     }
-    if !context.attach_kernel_context(final_kernel_thread, 0, 0, page_table_arch, final_kernel_arch_context) {
+    if not context.attach_kernel_context(final_kernel_thread, 0, 0, page_table_arch, final_kernel_arch_context) {
         panic_mod.panic();
     }
-    if !scheduler.set_current(final_kernel_thread) {
+    if not scheduler.set_current(final_kernel_thread) {
         panic_mod.panic();
     }
-    if !heap.enable_virtual_mapping(vm.kernel_heap_virtual_base_for_spec(page_tables)) {
+    if not heap.enable_virtual_mapping(vm.kernel_heap_virtual_base_for_spec(page_tables)) {
         panic_mod.panic();
     }
 }

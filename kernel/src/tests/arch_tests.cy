@@ -22,7 +22,7 @@ fn fail(name: string): void {
 
 fn check_aarch64_leaf_entry(phys: usize, rights: u8, should_write: bool, should_execute: bool): void {
     const entry = aarch64_page_table.encode_leaf(phys, rights);
-    if !page_table.entry_is_present(entry) {
+    if not page_table.entry_is_present(entry) {
         fail("selftest: aarch64 leaf present");
     }
     if aarch64_page_table.leaf_phys(entry) != phys {
@@ -38,7 +38,7 @@ fn check_aarch64_leaf_entry(phys: usize, rights: u8, should_write: bool, should_
 
 fn check_riscv64_leaf_entry(phys: usize, rights: u8, should_write: bool, should_execute: bool): void {
     const entry = riscv64_page_table.encode_leaf(phys, rights);
-    if !page_table.entry_is_present(entry) {
+    if not page_table.entry_is_present(entry) {
         fail("selftest: riscv64 leaf present");
     }
     if riscv64_page_table.leaf_phys(entry) != phys {
@@ -56,7 +56,7 @@ fn check_arch_user_leaf_entries(arch: i32, phys: usize): void {
     if arch == page_table.arch_aarch64 {
         const user_entry = aarch64_page_table.encode_leaf(phys, vm.rights_user_rw());
         const kernel_entry = aarch64_page_table.encode_leaf(phys, vm.rights_kernel_rw());
-        if !aarch64_page_table.leaf_is_user_accessible(user_entry) {
+        if not aarch64_page_table.leaf_is_user_accessible(user_entry) {
             fail("selftest: aarch64 user leaf user");
         }
         if aarch64_page_table.leaf_is_user_accessible(kernel_entry) {
@@ -67,7 +67,7 @@ fn check_arch_user_leaf_entries(arch: i32, phys: usize): void {
     if arch == page_table.arch_riscv64 {
         const user_entry = riscv64_page_table.encode_leaf(phys, vm.rights_user_rw());
         const kernel_entry = riscv64_page_table.encode_leaf(phys, vm.rights_kernel_rw());
-        if !riscv64_page_table.leaf_is_user_accessible(user_entry) {
+        if not riscv64_page_table.leaf_is_user_accessible(user_entry) {
             fail("selftest: riscv64 user leaf user");
         }
         if riscv64_page_table.leaf_is_user_accessible(kernel_entry) {
@@ -79,7 +79,7 @@ fn check_arch_user_leaf_entries(arch: i32, phys: usize): void {
 }
 
 fn check_arch_leaf_entries(arch: i32, phys: usize): void {
-    if !vm.is_page_aligned(phys, 4096) {
+    if not vm.is_page_aligned(phys, 4096) {
         fail("selftest: page table leaf phys align");
     }
     if arch == page_table.arch_aarch64 {
@@ -155,7 +155,7 @@ fn check_arch_map_unmap_operations(arch: i32, spec: Spec): void {
     if unmap_arch_bootstrap_page(arch, spec, virt + 1) {
         fail("selftest: page table unmap unaligned");
     }
-    if !unmap_arch_bootstrap_page(arch, spec, virt) {
+    if not unmap_arch_bootstrap_page(arch, spec, virt) {
         fail("selftest: page table unmap");
     }
     if lookup_arch_bootstrap_phys(arch, spec, virt) != 0 {
@@ -173,7 +173,7 @@ fn check_arch_map_unmap_operations(arch: i32, spec: Spec): void {
     if map_arch_bootstrap_page(arch, spec, request.kind, virt, phys, 0) {
         fail("selftest: page table map empty rights");
     }
-    if !map_arch_bootstrap_page(arch, spec, request.kind, virt, phys, request.rights) {
+    if not map_arch_bootstrap_page(arch, spec, request.kind, virt, phys, request.rights) {
         fail("selftest: page table remap");
     }
     if lookup_arch_bootstrap_phys(arch, spec, virt) != phys {
@@ -237,7 +237,7 @@ fn check_context_descriptor(arch_id: i32, size: usize, alignment: usize): void {
     if alignment == 0 {
         fail("selftest: arch context alignment");
     }
-    if !vm.is_power_of_two(alignment) {
+    if not vm.is_power_of_two(alignment) {
         fail("selftest: arch context alignment power");
     }
     if size < alignment {
@@ -260,7 +260,7 @@ fn check_arch_context_descriptors(active_arch: i32): void {
     if aarch64_context_id == aarch64_context.invalid_context {
         fail("selftest: aarch64 context allocate");
     }
-    if !aarch64_context.is_live(aarch64_context_id) {
+    if not aarch64_context.is_live(aarch64_context_id) {
         fail("selftest: aarch64 context live");
     }
     if aarch64_context.owner_thread_id(aarch64_context_id) != 11 {
@@ -275,7 +275,7 @@ fn check_arch_context_descriptors(active_arch: i32): void {
     if aarch64_context.status_flags(aarch64_context_id) != 0 {
         fail("selftest: aarch64 context initial flags");
     }
-    if !aarch64_context.set_resume_state(aarch64_context_id, 0x1100, 0x2200, 0x3300) {
+    if not aarch64_context.set_resume_state(aarch64_context_id, 0x1100, 0x2200, 0x3300) {
         fail("selftest: aarch64 context set resume");
     }
     if aarch64_context.instruction_pointer(aarch64_context_id) != 0x1100 {
@@ -303,7 +303,7 @@ fn check_arch_context_descriptors(active_arch: i32): void {
     if riscv64_context_id == riscv64_context.invalid_context {
         fail("selftest: riscv64 context allocate");
     }
-    if !riscv64_context.is_live(riscv64_context_id) {
+    if not riscv64_context.is_live(riscv64_context_id) {
         fail("selftest: riscv64 context live");
     }
     if riscv64_context.owner_thread_id(riscv64_context_id) != 12 {
@@ -318,7 +318,7 @@ fn check_arch_context_descriptors(active_arch: i32): void {
     if riscv64_context.status_flags(riscv64_context_id) != 0 {
         fail("selftest: riscv64 context initial flags");
     }
-    if !riscv64_context.set_resume_state(riscv64_context_id, 0x4400, 0x5500, 0x6600) {
+    if not riscv64_context.set_resume_state(riscv64_context_id, 0x4400, 0x5500, 0x6600) {
         fail("selftest: riscv64 context set resume");
     }
     if riscv64_context.instruction_pointer(riscv64_context_id) != 0x4400 {
@@ -358,16 +358,16 @@ fn check_arch_context_descriptors(active_arch: i32): void {
 }
 
 pub fn run_page_table_contract_tests(map: Layout, spec: Spec, arch: i32): void {
-    if !page_table.validate(spec) {
+    if not page_table.validate(spec) {
         fail("selftest: page table spec");
     }
     if spec.page_size != map.page_size {
         fail("selftest: page table page size");
     }
-    if !vm.is_power_of_two(spec.entries_per_table) {
+    if not vm.is_power_of_two(spec.entries_per_table) {
         fail("selftest: page table entries power");
     }
-    if !vm.is_power_of_two(spec.entry_size) {
+    if not vm.is_power_of_two(spec.entry_size) {
         fail("selftest: page table entry size power");
     }
     if page_table.page_offset_mask(spec) != spec.page_size - 1 {

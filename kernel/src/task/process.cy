@@ -103,7 +103,7 @@ fn index_for_id(id: usize): usize {
     if id == invalid_id {
         return max_processes;
     }
-    if !processes.contains(id) {
+    if not processes.contains(id) {
         return max_processes;
     }
     return processes.index(id);
@@ -116,7 +116,7 @@ fn address_space_capability_authorizes(address_space_id: usize, cap_id: usize, r
         return false;
     }
     const cap = capability.get(cap_id);
-    if !cap.live {
+    if not cap.live {
         last_status = ProcessStatus.invalid_capability;
         return false;
     }
@@ -124,7 +124,7 @@ fn address_space_capability_authorizes(address_space_id: usize, cap_id: usize, r
         last_status = ProcessStatus.capability_object_mismatch;
         return false;
     }
-    if !capability.has_rights(cap_id, required_rights | CapabilityRights.duplicate) {
+    if not capability.has_rights(cap_id, required_rights | CapabilityRights.duplicate) {
         last_status = ProcessStatus.capability_right_missing;
         return false;
     }
@@ -145,7 +145,7 @@ fn allocate_slot(kind: ProcessKind, address_space_id: usize, source_address_spac
         return invalid_id;
     }
     const address_space_rights = address_space_rights_for_process_kind(kind);
-    if !address_space_capability_authorizes(address_space_id, source_address_space_capability_id, address_space_rights) {
+    if not address_space_capability_authorizes(address_space_id, source_address_space_capability_id, address_space_rights) {
         return invalid_id;
     }
     const address_space_capability_id = capability.duplicate(source_address_space_capability_id, address_space_rights);
@@ -155,7 +155,7 @@ fn allocate_slot(kind: ProcessKind, address_space_id: usize, source_address_spac
     }
     const object_id = kernel_object.allocate(KernelObjectKind.process);
     if object_id == kernel_object.invalid_id {
-        if !capability.release(address_space_capability_id) {
+        if not capability.release(address_space_capability_id) {
             return invalid_id;
         }
         last_status = ProcessStatus.object_allocation_failed;
@@ -163,10 +163,10 @@ fn allocate_slot(kind: ProcessKind, address_space_id: usize, source_address_spac
     }
     const capability_id = capability.mint(object_id, CapabilityRights.inspect | CapabilityRights.manage | CapabilityRights.duplicate);
     if capability_id == capability.invalid_id {
-        if !kernel_object.release(object_id) {
+        if not kernel_object.release(object_id) {
             return invalid_id;
         }
-        if !capability.release(address_space_capability_id) {
+        if not capability.release(address_space_capability_id) {
             return invalid_id;
         }
         last_status = ProcessStatus.capability_allocation_failed;
@@ -175,13 +175,13 @@ fn allocate_slot(kind: ProcessKind, address_space_id: usize, source_address_spac
 
     const id = processes.reserve();
     if id == invalid_id {
-        if !capability.release(capability_id) {
+        if not capability.release(capability_id) {
             return invalid_id;
         }
-        if !kernel_object.release(object_id) {
+        if not kernel_object.release(object_id) {
             return invalid_id;
         }
-        if !capability.release(address_space_capability_id) {
+        if not capability.release(address_space_capability_id) {
             return invalid_id;
         }
         last_status = ProcessStatus.table_full;
@@ -193,13 +193,13 @@ fn allocate_slot(kind: ProcessKind, address_space_id: usize, source_address_spac
         } else {
             return invalid_id;
         }
-        if !capability.release(capability_id) {
+        if not capability.release(capability_id) {
             return invalid_id;
         }
-        if !kernel_object.release(object_id) {
+        if not kernel_object.release(object_id) {
             return invalid_id;
         }
-        if !capability.release(address_space_capability_id) {
+        if not capability.release(address_space_capability_id) {
             return invalid_id;
         }
         last_status = ProcessStatus.capability_space_failed;
@@ -207,20 +207,20 @@ fn allocate_slot(kind: ProcessKind, address_space_id: usize, source_address_spac
     }
     const address_space_capability_slot = capability_space.install(id, address_space_capability_id);
     if address_space_capability_slot == capability_space.invalid_slot {
-        if !capability_space.remove(id, process_capability_slot) {
+        if not capability_space.remove(id, process_capability_slot) {
             return invalid_id;
         }
         if processes.remove(id) is _ {
         } else {
             return invalid_id;
         }
-        if !capability.release(capability_id) {
+        if not capability.release(capability_id) {
             return invalid_id;
         }
-        if !kernel_object.release(object_id) {
+        if not kernel_object.release(object_id) {
             return invalid_id;
         }
-        if !capability.release(address_space_capability_id) {
+        if not capability.release(address_space_capability_id) {
             return invalid_id;
         }
         last_status = ProcessStatus.capability_space_failed;
@@ -268,7 +268,7 @@ pub fn create_user_inactive(address_space_id: usize, address_space_capability_id
         last_status = ProcessStatus.invalid_address_space;
         return invalid_id;
     }
-    if !address_space.has_root(address_space_id) {
+    if not address_space.has_root(address_space_id) {
         last_status = ProcessStatus.address_space_root_missing;
         return invalid_id;
     }
@@ -289,19 +289,19 @@ pub fn release(id: usize): bool {
     const object_id = entry.object_id;
     const capability_id = entry.capability_id;
     const address_space_capability_id = entry.address_space_capability_id;
-    if !capability_space.clear_owner(id) {
+    if not capability_space.clear_owner(id) {
         last_status = ProcessStatus.capability_space_failed;
         return false;
     }
-    if !capability.release(capability_id) {
+    if not capability.release(capability_id) {
         last_status = ProcessStatus.invalid_capability;
         return false;
     }
-    if !capability.release(address_space_capability_id) {
+    if not capability.release(address_space_capability_id) {
         last_status = ProcessStatus.invalid_capability;
         return false;
     }
-    if !kernel_object.release(object_id) {
+    if not kernel_object.release(object_id) {
         last_status = ProcessStatus.invalid_id;
         return false;
     }
@@ -372,7 +372,7 @@ pub fn wait_exit_code(id: usize): usize {
         return 0;
     }
     const entry = processes.values[index];
-    if !entry.exited {
+    if not entry.exited {
         last_status = ProcessStatus.not_exited;
         return 0;
     }
@@ -385,7 +385,7 @@ pub fn reap_exited(id: usize): usize {
     if last_status != ProcessStatus.ok {
         return 0;
     }
-    if !release(id) {
+    if not release(id) {
         return 0;
     }
     last_status = ProcessStatus.ok;

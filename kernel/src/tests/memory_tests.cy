@@ -67,7 +67,7 @@ pub fn run_boot_tests(map: Layout): void {
 }
 
 pub fn run_phys_tests(map: Layout): void {
-    if !boot.is_frozen() {
+    if not boot.is_frozen() {
         fail("selftest: boot frozen");
     }
 
@@ -115,7 +115,7 @@ pub fn run_phys_tests(map: Layout): void {
         fail("selftest: phys free count after alloc");
     }
 
-    if !phys.free_page(first) {
+    if not phys.free_page(first) {
         fail("selftest: phys free page");
     }
     const after_free = phys.snapshot();
@@ -127,7 +127,7 @@ pub fn run_phys_tests(map: Layout): void {
     if second != first {
         fail("selftest: phys reuse page");
     }
-    if !phys.free_page(second) {
+    if not phys.free_page(second) {
         fail("selftest: phys free reused page");
     }
 }
@@ -219,7 +219,7 @@ pub fn run_heap_tests(map: Layout): void {
 }
 
 pub fn run_heap_virtual_tests(map: Layout, spec: Spec): void {
-    if !heap.returns_virtual() {
+    if not heap.returns_virtual() {
         fail("selftest: heap virtual mode");
     }
     const before = heap.snapshot();
@@ -331,36 +331,36 @@ pub fn run_memory_map_tests(map: Layout): void {
 
         if region.kind == memory_map.kind_kernel_image {
             saw_kernel = true;
-            if !memory_map.needs_identity_mapping(region.kind) {
+            if not memory_map.needs_identity_mapping(region.kind) {
                 fail("selftest: kernel image identity");
             }
         }
         if region.kind == memory_map.kind_boot_allocator {
             saw_boot = true;
-            if !memory_map.needs_identity_mapping(region.kind) {
+            if not memory_map.needs_identity_mapping(region.kind) {
                 fail("selftest: boot allocator identity");
             }
         }
         if region.kind == memory_map.kind_physical_page_bitmap {
             saw_bitmap = true;
-            if !memory_map.needs_identity_mapping(region.kind) {
+            if not memory_map.needs_identity_mapping(region.kind) {
                 fail("selftest: bitmap identity");
             }
         }
         if region.kind == memory_map.kind_pre_vm_heap {
             saw_heap = true;
-            if !memory_map.needs_identity_mapping(region.kind) {
+            if not memory_map.needs_identity_mapping(region.kind) {
                 fail("selftest: heap identity");
             }
         }
         if region.kind == memory_map.kind_bootstrap_page_tables {
             saw_page_tables = true;
-            if !memory_map.needs_identity_mapping(region.kind) {
+            if not memory_map.needs_identity_mapping(region.kind) {
                 fail("selftest: page tables identity");
             }
         }
         if region.kind == memory_map.kind_device_mmio {
-            if !memory_map.needs_identity_mapping(region.kind) {
+            if not memory_map.needs_identity_mapping(region.kind) {
                 fail("selftest: device mmio identity");
             }
         }
@@ -368,19 +368,19 @@ pub fn run_memory_map_tests(map: Layout): void {
         index = index + 1;
     }
 
-    if !saw_kernel {
+    if not saw_kernel {
         fail("selftest: memory map kernel region");
     }
-    if !saw_boot {
+    if not saw_boot {
         fail("selftest: memory map boot region");
     }
-    if !saw_bitmap {
+    if not saw_bitmap {
         fail("selftest: memory map bitmap region");
     }
-    if !saw_heap {
+    if not saw_heap {
         fail("selftest: memory map heap region");
     }
-    if !saw_page_tables {
+    if not saw_page_tables {
         fail("selftest: memory map page table region");
     }
     if saw_device_mmio == 0 {
@@ -392,16 +392,16 @@ pub fn run_memory_map_tests(map: Layout): void {
 }
 
 pub fn run_vm_contract_tests(map: Layout, spec: Spec): void {
-    if !vm.is_power_of_two(map.page_size) {
+    if not vm.is_power_of_two(map.page_size) {
         fail("selftest: vm page size power");
     }
-    if !vm.is_page_aligned(map.ram_start, map.page_size) {
+    if not vm.is_page_aligned(map.ram_start, map.page_size) {
         fail("selftest: vm ram start align");
     }
-    if !vm.is_page_aligned(map.ram_end, map.page_size) {
+    if not vm.is_page_aligned(map.ram_end, map.page_size) {
         fail("selftest: vm ram end align");
     }
-    if !vm.validate_kernel_heap_range(spec) {
+    if not vm.validate_kernel_heap_range(spec) {
         fail("selftest: vm heap range");
     }
     if vm.kernel_virtual_base_for_spec(spec) == 0 {
@@ -422,22 +422,22 @@ pub fn run_vm_contract_tests(map: Layout, spec: Spec): void {
     if vm.user_virtual_end_for_spec(spec) != vm.user_virtual_base + vm.user_virtual_size {
         fail("selftest: vm user end");
     }
-    if !vm.is_user_virtual_range(vm.user_virtual_base_for_spec(spec), spec.page_size, spec) {
+    if not vm.is_user_virtual_range(vm.user_virtual_base_for_spec(spec), spec.page_size, spec) {
         fail("selftest: vm user range start");
     }
-    if !vm.is_user_virtual_range(vm.user_virtual_end_for_spec(spec) - spec.page_size, spec.page_size, spec) {
+    if not vm.is_user_virtual_range(vm.user_virtual_end_for_spec(spec) - spec.page_size, spec.page_size, spec) {
         fail("selftest: vm user range end");
     }
     if vm.is_user_virtual_range(vm.user_virtual_end_for_spec(spec), spec.page_size, spec) {
         fail("selftest: vm user range overflow");
     }
-    if !vm.is_kernel_virtual_range(vm.kernel_virtual_base_for_spec(spec), spec.page_size, spec) {
+    if not vm.is_kernel_virtual_range(vm.kernel_virtual_base_for_spec(spec), spec.page_size, spec) {
         fail("selftest: vm kernel range start");
     }
     if vm.is_kernel_virtual_range(vm.user_virtual_base_for_spec(spec), spec.page_size, spec) {
         fail("selftest: vm user not kernel range");
     }
-    if !vm.validate_user_page_mapping(vm.user_virtual_base_for_spec(spec), map.ram_start, vm.rights_user_rw(), spec) {
+    if not vm.validate_user_page_mapping(vm.user_virtual_base_for_spec(spec), map.ram_start, vm.rights_user_rw(), spec) {
         fail("selftest: vm user mapping valid");
     }
     if vm.validate_user_page_mapping(vm.kernel_virtual_base_for_spec(spec), map.ram_start, vm.rights_user_rw(), spec) {
@@ -446,7 +446,7 @@ pub fn run_vm_contract_tests(map: Layout, spec: Spec): void {
     if vm.validate_user_page_mapping(vm.user_virtual_base_for_spec(spec), map.ram_start, vm.rights_kernel_rw(), spec) {
         fail("selftest: vm user mapping kernel rights");
     }
-    if !vm.validate_kernel_page_mapping(vm.kernel_heap_virtual_base_for_spec(spec), map.ram_start, vm.rights_kernel_rw(), spec) {
+    if not vm.validate_kernel_page_mapping(vm.kernel_heap_virtual_base_for_spec(spec), map.ram_start, vm.rights_kernel_rw(), spec) {
         fail("selftest: vm kernel mapping valid");
     }
     if vm.validate_kernel_page_mapping(vm.kernel_heap_virtual_base_for_spec(spec), map.ram_start, vm.rights_user_rw(), spec) {
@@ -465,16 +465,16 @@ pub fn run_vm_contract_tests(map: Layout, spec: Spec): void {
     if vm.rights_has_user(vm.rights_kernel_rw()) {
         fail("selftest: vm kernel user bit");
     }
-    if !vm.rights_has_user(vm.rights_user_rw()) {
+    if not vm.rights_has_user(vm.rights_user_rw()) {
         fail("selftest: vm user bit");
     }
     if (vm.rights_kernel_rx() & vm.rights_write) != 0 {
         fail("selftest: vm rx write");
     }
-    if !vm.rights_are_valid(vm.rights_kernel_rw()) {
+    if not vm.rights_are_valid(vm.rights_kernel_rw()) {
         fail("selftest: vm kernel rw rights");
     }
-    if !vm.rights_are_valid(vm.rights_kernel_rx()) {
+    if not vm.rights_are_valid(vm.rights_kernel_rx()) {
         fail("selftest: vm kernel rx rights");
     }
     if vm.rights_are_valid(0) {
@@ -498,7 +498,7 @@ pub fn run_vm_contract_tests(map: Layout, spec: Spec): void {
     if plan.page_table_root == 0 {
         fail("selftest: vm page table root");
     }
-    if !vm.is_page_aligned(plan.page_table_root, map.page_size) {
+    if not vm.is_page_aligned(plan.page_table_root, map.page_size) {
         fail("selftest: vm page table root align");
     }
     if plan.page_table_pages == 0 {
@@ -548,13 +548,13 @@ pub fn run_vm_contract_tests(map: Layout, spec: Spec): void {
         if request.size == 0 {
             fail("selftest: vm mapping size");
         }
-        if !vm.is_page_aligned(request.virt_start, map.page_size) {
+        if not vm.is_page_aligned(request.virt_start, map.page_size) {
             fail("selftest: vm mapping virt align");
         }
-        if !vm.is_page_aligned(request.phys_start, map.page_size) {
+        if not vm.is_page_aligned(request.phys_start, map.page_size) {
             fail("selftest: vm mapping phys align");
         }
-        if !vm.is_page_aligned(request.phys_start + request.size, map.page_size) {
+        if not vm.is_page_aligned(request.phys_start + request.size, map.page_size) {
             fail("selftest: vm mapping end align");
         }
         if request.kind == memory_map.kind_kernel_heap_virtual {
@@ -599,10 +599,10 @@ pub fn run_vm_contract_tests(map: Layout, spec: Spec): void {
         }
         index = index + 1;
     }
-    if !saw_page_tables {
+    if not saw_page_tables {
         fail("selftest: vm page table mapping");
     }
-    if !saw_heap_virtual {
+    if not saw_heap_virtual {
         fail("selftest: vm heap virtual mapping");
     }
 }
@@ -634,7 +634,7 @@ pub fn run_address_space_tests(map: Layout, spec: Spec, kernel_space_id: usize):
         fail("selftest: address space kernel object id");
     }
     const kernel_object_value = kernel_object.get(kernel_object_id);
-    if !kernel_object_value.live {
+    if not kernel_object_value.live {
         fail("selftest: address space kernel object live");
     }
     if kernel_object_value.kind != KernelObjectKind.address_space {
@@ -648,19 +648,19 @@ pub fn run_address_space_tests(map: Layout, spec: Spec, kernel_space_id: usize):
         fail("selftest: address space kernel capability id");
     }
     const kernel_capability_value = capability.get(kernel_capability_id);
-    if !kernel_capability_value.live {
+    if not kernel_capability_value.live {
         fail("selftest: address space kernel capability live");
     }
     if kernel_capability_value.object_id != kernel_object_id {
         fail("selftest: address space kernel capability object");
     }
-    if !address_space.capability_has_rights(kernel_space_id, CapabilityRights.map | CapabilityRights.inspect | CapabilityRights.manage) {
+    if not address_space.capability_has_rights(kernel_space_id, CapabilityRights.map | CapabilityRights.inspect | CapabilityRights.manage) {
         fail("selftest: address space kernel capability rights");
     }
-    if !address_space.capability_has_rights(kernel_space_id, CapabilityRights.duplicate) {
+    if not address_space.capability_has_rights(kernel_space_id, CapabilityRights.duplicate) {
         fail("selftest: address space kernel capability duplicate");
     }
-    if !address_space.capability_can_map_kernel_page(kernel_capability_id, kernel_space_id, expected_heap_base, map.ram_start, vm.rights_kernel_rw(), spec) {
+    if not address_space.capability_can_map_kernel_page(kernel_capability_id, kernel_space_id, expected_heap_base, map.ram_start, vm.rights_kernel_rw(), spec) {
         fail("selftest: address space kernel cap map");
     }
     if address_space.capability_can_map_kernel_page(capability.invalid_id, kernel_space_id, expected_heap_base, map.ram_start, vm.rights_kernel_rw(), spec) {
@@ -672,7 +672,7 @@ pub fn run_address_space_tests(map: Layout, spec: Spec, kernel_space_id: usize):
     if address_space.root_table(kernel_space_id) == 0 {
         fail("selftest: address space kernel root");
     }
-    if !address_space.active(kernel_space_id) {
+    if not address_space.active(kernel_space_id) {
         fail("selftest: address space kernel active");
     }
     if address_space.user_base(kernel_space_id) != expected_user_base {
@@ -690,10 +690,10 @@ pub fn run_address_space_tests(map: Layout, spec: Spec, kernel_space_id: usize):
     if address_space.kernel_heap_end(kernel_space_id) != expected_heap_end {
         fail("selftest: address space heap end");
     }
-    if !address_space.has_root(kernel_space_id) {
+    if not address_space.has_root(kernel_space_id) {
         fail("selftest: address space kernel has root");
     }
-    if !address_space.can_map_kernel_page(kernel_space_id, expected_heap_base, map.ram_start, vm.rights_kernel_rw(), spec) {
+    if not address_space.can_map_kernel_page(kernel_space_id, expected_heap_base, map.ram_start, vm.rights_kernel_rw(), spec) {
         fail("selftest: address space kernel map");
     }
     if address_space.can_map_kernel_page(kernel_space_id, expected_heap_base, map.ram_start, vm.rights_user_rw(), spec) {
@@ -742,13 +742,13 @@ pub fn run_address_space_tests(map: Layout, spec: Spec, kernel_space_id: usize):
     if capability.get(user_capability_id).object_id != user_object_id {
         fail("selftest: address space user capability object");
     }
-    if !address_space.capability_has_rights(user_space_id, CapabilityRights.map | CapabilityRights.inspect) {
+    if not address_space.capability_has_rights(user_space_id, CapabilityRights.map | CapabilityRights.inspect) {
         fail("selftest: address space user capability rights");
     }
     if address_space.capability_has_rights(user_space_id, CapabilityRights.manage) {
         fail("selftest: address space user capability manage");
     }
-    if !address_space.capability_accepts_user_mapping_policy(user_capability_id, user_space_id, expected_user_base, map.ram_start, vm.rights_user_rw(), spec) {
+    if not address_space.capability_accepts_user_mapping_policy(user_capability_id, user_space_id, expected_user_base, map.ram_start, vm.rights_user_rw(), spec) {
         fail("selftest: address space user cap policy");
     }
     if address_space.capability_accepts_user_mapping_policy(kernel_capability_id, user_space_id, expected_user_base, map.ram_start, vm.rights_user_rw(), spec) {
@@ -779,7 +779,7 @@ pub fn run_address_space_tests(map: Layout, spec: Spec, kernel_space_id: usize):
     if address_space.active(user_space_id) {
         fail("selftest: address space user inactive");
     }
-    if !address_space.accepts_user_mapping_policy(user_space_id, expected_user_base, map.ram_start, vm.rights_user_rw(), spec) {
+    if not address_space.accepts_user_mapping_policy(user_space_id, expected_user_base, map.ram_start, vm.rights_user_rw(), spec) {
         fail("selftest: address space user policy");
     }
     if address_space.accepts_user_mapping_policy(user_space_id, expected_kernel_base, map.ram_start, vm.rights_user_rw(), spec) {
@@ -818,7 +818,7 @@ pub fn run_address_space_tests(map: Layout, spec: Spec, kernel_space_id: usize):
     if address_space.root_table(rooted_user_space_id) != user_root {
         fail("selftest: address space rooted user root");
     }
-    if !address_space.has_root(rooted_user_space_id) {
+    if not address_space.has_root(rooted_user_space_id) {
         fail("selftest: address space rooted user has root");
     }
     if address_space.active(rooted_user_space_id) {
@@ -837,16 +837,16 @@ pub fn run_address_space_tests(map: Layout, spec: Spec, kernel_space_id: usize):
     if rooted_user_capability_id == capability.invalid_id {
         fail("selftest: address space rooted user cap");
     }
-    if !address_space.capability_has_rights(rooted_user_space_id, CapabilityRights.map | CapabilityRights.inspect) {
+    if not address_space.capability_has_rights(rooted_user_space_id, CapabilityRights.map | CapabilityRights.inspect) {
         fail("selftest: address space rooted user cap rights");
     }
     if address_space.capability_has_rights(rooted_user_space_id, CapabilityRights.manage) {
         fail("selftest: address space rooted user manage rights");
     }
-    if !address_space.can_map_user_page(rooted_user_space_id, expected_user_base, map.ram_start, vm.rights_user_rw(), spec) {
+    if not address_space.can_map_user_page(rooted_user_space_id, expected_user_base, map.ram_start, vm.rights_user_rw(), spec) {
         fail("selftest: address space rooted user map");
     }
-    if !address_space.capability_can_map_user_page(rooted_user_capability_id, rooted_user_space_id, expected_user_base, map.ram_start, vm.rights_user_rw(), spec) {
+    if not address_space.capability_can_map_user_page(rooted_user_capability_id, rooted_user_space_id, expected_user_base, map.ram_start, vm.rights_user_rw(), spec) {
         fail("selftest: address space rooted user cap map");
     }
     if address_space.can_map_user_page(rooted_user_space_id, expected_kernel_base, map.ram_start, vm.rights_user_rw(), spec) {

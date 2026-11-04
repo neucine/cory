@@ -71,14 +71,14 @@ fn index_for_id(id: usize): usize {
     if id == invalid_id {
         return max_objects;
     }
-    if !objects.contains(id) {
+    if not objects.contains(id) {
         return max_objects;
     }
     return objects.index(id);
 }
 
 pub fn allocate(kind: KernelObjectKind): usize {
-    if !is_allocatable_kind(kind) {
+    if not is_allocatable_kind(kind) {
         last_status = KernelObjectStatus.invalid_kind;
         return invalid_id;
     }

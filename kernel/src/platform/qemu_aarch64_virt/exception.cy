@@ -42,7 +42,7 @@ pub fn init(): void {
         println("exception: expected EL1");
         panic_mod.panic();
     }
-    if !trap_frame.verify_layout() {
+    if not trap_frame.verify_layout() {
         println("exception: trap frame layout mismatch");
         panic_mod.panic();
     }
@@ -91,7 +91,7 @@ fn schedule_yield(raw_frame: *TrapFrame): void {
         trap_frame.status_flags_from_frame(raw_frame)
     );
     println("scheduler: yield trap");
-    if !trap_context.schedule_and_restore(raw_frame) {
+    if not trap_context.schedule_and_restore(raw_frame) {
         println("exception: yield schedule failed");
         if trap_context.status() == trap_context.status_schedule_failed {
             println("exception: schedule status failed");
@@ -109,7 +109,7 @@ fn schedule_block(raw_frame: *TrapFrame): void {
     const resume_ip = trap_frame.explicit_resume_ip_from_frame(raw_frame);
     println("scheduler: block trap");
     println("scheduler: normal thread blocked");
-    if !trap_context.block_current_and_restore(raw_frame, resume_ip) {
+    if not trap_context.block_current_and_restore(raw_frame, resume_ip) {
         println("exception: block schedule failed");
         if trap_context.status() == trap_context.status_schedule_failed {
             println("exception: schedule status failed");
@@ -172,12 +172,12 @@ fn exit_current_user(raw_frame: *TrapFrame, request: SyscallRequest): void {
         println("userspace: normal user exit missing thread aarch64");
         panic_mod.panic();
     }
-    if !process.mark_exited(current_thread.process_id, request.arg0) {
+    if not process.mark_exited(current_thread.process_id, request.arg0) {
         println("userspace: normal user exit process failed aarch64");
         panic_mod.panic();
     }
     println("userspace: normal user exit trap aarch64");
-    if !trap_context.exit_current_and_restore(raw_frame) {
+    if not trap_context.exit_current_and_restore(raw_frame) {
         println("userspace: normal user exit schedule failed aarch64");
         if trap_context.status() == trap_context.status_schedule_failed {
             println("exception: schedule status failed");
@@ -274,7 +274,7 @@ fn spawn_program_user(raw_frame: *TrapFrame, program_id: usize, arg_ptr: usize, 
             return;
         }
         const user_context = context.get(plan.thread_id);
-        if !trap_context.seed_resume_frame(plan.arch_context_id, plan.entry_addr, plan.stack_pointer, user_context.status_flags) {
+        if not trap_context.seed_resume_frame(plan.arch_context_id, plan.entry_addr, plan.stack_pointer, user_context.status_flags) {
             return_result_to_user(raw_frame, syscall.error_result(SyscallError.invalid_process));
             return;
         }
@@ -294,25 +294,25 @@ fn spawn_program_user(raw_frame: *TrapFrame, program_id: usize, arg_ptr: usize, 
         return_result_to_user(raw_frame, syscall.error_result(SyscallError.invalid_process));
         return;
     }
-    if !process.mark_active(target_process_id) {
+    if not process.mark_active(target_process_id) {
         return_result_to_user(raw_frame, syscall.error_result(SyscallError.invalid_process));
         return;
     }
-    if !process_arg.set_from_user(page_table.arch_id, current_thread.process_id, target_process_id, arg_ptr, arg_len, page_table.spec()) {
-        if !process.mark_inactive(target_process_id) {
+    if not process_arg.set_from_user(page_table.arch_id, current_thread.process_id, target_process_id, arg_ptr, arg_len, page_table.spec()) {
+        if not process.mark_inactive(target_process_id) {
         }
         return_result_to_user(raw_frame, syscall.error_result(SyscallError.invalid_user_buffer));
         return;
     }
-    if !scheduler.enqueue_front(target_thread_id) {
-        if !process.mark_inactive(target_process_id) {
+    if not scheduler.enqueue_front(target_thread_id) {
+        if not process.mark_inactive(target_process_id) {
         }
         return_result_to_user(raw_frame, syscall.error_result(SyscallError.invalid_process));
         return;
     }
     print_spawned_program(program_id);
     write_result_to_user_frame(raw_frame, syscall.ok_result(target_process_id, target_thread_id));
-    if !trap_context.schedule_and_restore_current_to_front(raw_frame) {
+    if not trap_context.schedule_and_restore_current_to_front(raw_frame) {
         return_result_to_user(raw_frame, syscall.error_result(SyscallError.invalid_process));
         return;
     }
@@ -487,7 +487,7 @@ fn fs_close_user(raw_frame: *TrapFrame, request: SyscallRequest): void {
         return_result_to_user(raw_frame, syscall.error_result(SyscallError.invalid_process));
         return;
     }
-    if !fs.close(current_thread.process_id, request.arg0) {
+    if not fs.close(current_thread.process_id, request.arg0) {
         return_result_to_user(raw_frame, syscall.error_result(error_map.fs_status_error()));
         return;
     }
@@ -681,7 +681,7 @@ export c("cory_arch_irq_exception_entry") fn cory_arch_irq_exception_entry(raw_f
     } else if tick.enabled() {
         if interrupt.complete_timer_irq(intid) {
             const count = tick.record_delivery();
-            if !interrupt.program_timer_after_ticks(tick.interval_ticks(interrupt.timer_frequency())) {
+            if not interrupt.program_timer_after_ticks(tick.interval_ticks(interrupt.timer_frequency())) {
                 println("exception: scheduler tick rearm failed");
                 panic_mod.panic();
             }
@@ -694,7 +694,7 @@ export c("cory_arch_irq_exception_entry") fn cory_arch_irq_exception_entry(raw_f
             if count == 1 {
                 println("tick: scheduler tick");
             }
-            if !trap_context.schedule_and_restore(raw_frame) {
+            if not trap_context.schedule_and_restore(raw_frame) {
                 println("exception: scheduler tick failed");
                 if trap_context.status() == trap_context.status_schedule_failed {
                     println("exception: schedule status failed");
@@ -711,7 +711,7 @@ export c("cory_arch_irq_exception_entry") fn cory_arch_irq_exception_entry(raw_f
         interrupt.end(intid);
     }
     println("exception: unhandled aarch64 irq");
-    if !tick.delivery_enabled() {
+    if not tick.delivery_enabled() {
         println("exception: tick delivery disabled");
     }
     report_unhandled(raw_frame);

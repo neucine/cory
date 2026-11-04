@@ -91,7 +91,7 @@ pub fn set_from_user(arch: i32, source_process_id: usize, target_process_id: usi
         last_status = ProcessArgStatus.ok;
         return true;
     }
-    if !user_memory.validate_user_range(arch, source_process_id, addr, len, spec) {
+    if not user_memory.validate_user_range(arch, source_process_id, addr, len, spec) {
         last_status = ProcessArgStatus.invalid_user_buffer;
         return false;
     }
@@ -121,7 +121,7 @@ pub fn read_to_user(arch: i32, process_id: usize, addr: usize, max_len: usize, s
         last_status = ProcessArgStatus.ok;
         return 0;
     }
-    if !user_memory.validate_user_range(arch, process_id, addr, len, spec) {
+    if not user_memory.validate_user_range(arch, process_id, addr, len, spec) {
         last_status = ProcessArgStatus.invalid_user_buffer;
         return 0;
     }

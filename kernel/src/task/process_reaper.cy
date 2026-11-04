@@ -38,7 +38,7 @@ pub fn reap_exited_user(process_id: usize): usize {
         last_status = ReapStatus.invalid_process;
         return 0;
     }
-    if !proc.exited {
+    if not proc.exited {
         last_status = ReapStatus.not_exited;
         return 0;
     }
@@ -53,11 +53,11 @@ pub fn reap_exited_user(process_id: usize): usize {
         last_status = ReapStatus.missing_stack;
         return 0;
     }
-    if !context.release_for_thread(child_thread) {
+    if not context.release_for_thread(child_thread) {
         last_status = ReapStatus.context_release_failed;
         return 0;
     }
-    if !thread.release(child_thread) {
+    if not thread.release(child_thread) {
         last_status = ReapStatus.thread_release_failed;
         return 0;
     }
@@ -72,15 +72,15 @@ pub fn reap_exited_user(process_id: usize): usize {
         last_status = process_status_to_reap_status();
         return 0;
     }
-    if !phys.free_page(stack_phys) {
+    if not phys.free_page(stack_phys) {
         last_status = ReapStatus.stack_page_release_failed;
         return 0;
     }
-    if !page_table_pages.free_for_root(child_root) {
+    if not page_table_pages.free_for_root(child_root) {
         last_status = ReapStatus.page_table_release_failed;
         return 0;
     }
-    if !address_space.release(child_address_space) {
+    if not address_space.release(child_address_space) {
         last_status = ReapStatus.address_space_release_failed;
         return 0;
     }

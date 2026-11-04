@@ -47,7 +47,7 @@ pub fn set_current(thread_id: usize): bool {
         last_status = SchedulerStatus.invalid_thread;
         return false;
     }
-    if !thread.mark_running(thread_id) {
+    if not thread.mark_running(thread_id) {
         last_status = SchedulerStatus.invalid_thread;
         return false;
     }
@@ -168,16 +168,16 @@ pub fn schedule_next(): usize {
 
     const previous_entry = thread.get(previous);
     if previous_entry.id != thread.invalid_id and previous_entry.state == ThreadState.running {
-        if !thread.mark_ready(previous) {
+        if not thread.mark_ready(previous) {
             last_status = SchedulerStatus.invalid_thread;
             return thread.invalid_id;
         }
-        if !enqueue(previous) {
+        if not enqueue(previous) {
             return thread.invalid_id;
         }
     }
 
-    if !set_current(next) {
+    if not set_current(next) {
         return thread.invalid_id;
     }
     last_status = SchedulerStatus.ok;
@@ -202,7 +202,7 @@ pub fn schedule_next_saving_current(instruction_pointer: usize, stack_pointer: u
         last_status = SchedulerStatus.not_ready;
         return thread.invalid_id;
     }
-    if !context.save_resume_state(previous, instruction_pointer, stack_pointer, status_flags) {
+    if not context.save_resume_state(previous, instruction_pointer, stack_pointer, status_flags) {
         last_status = SchedulerStatus.context_save_failed;
         return thread.invalid_id;
     }
@@ -220,7 +220,7 @@ pub fn schedule_next_saving_current_to_front(instruction_pointer: usize, stack_p
         last_status = SchedulerStatus.not_ready;
         return thread.invalid_id;
     }
-    if !context.save_resume_state(previous, instruction_pointer, stack_pointer, status_flags) {
+    if not context.save_resume_state(previous, instruction_pointer, stack_pointer, status_flags) {
         last_status = SchedulerStatus.context_save_failed;
         return thread.invalid_id;
     }
@@ -232,14 +232,14 @@ pub fn schedule_next_saving_current_to_front(instruction_pointer: usize, stack_p
     if next == thread.invalid_id {
         return thread.invalid_id;
     }
-    if !thread.mark_ready(previous) {
+    if not thread.mark_ready(previous) {
         last_status = SchedulerStatus.invalid_thread;
         return thread.invalid_id;
     }
-    if !enqueue_front(previous) {
+    if not enqueue_front(previous) {
         return thread.invalid_id;
     }
-    if !set_current(next) {
+    if not set_current(next) {
         return thread.invalid_id;
     }
     last_status = SchedulerStatus.ok;
@@ -261,11 +261,11 @@ pub fn block_current_saving_context(instruction_pointer: usize, stack_pointer: u
         last_status = SchedulerStatus.empty;
         return thread.invalid_id;
     }
-    if !context.save_resume_state(previous, instruction_pointer, stack_pointer, status_flags) {
+    if not context.save_resume_state(previous, instruction_pointer, stack_pointer, status_flags) {
         last_status = SchedulerStatus.context_save_failed;
         return thread.invalid_id;
     }
-    if !thread.mark_blocked(previous) {
+    if not thread.mark_blocked(previous) {
         last_status = SchedulerStatus.invalid_thread;
         return thread.invalid_id;
     }
@@ -280,7 +280,7 @@ pub fn block_current_saving_context(instruction_pointer: usize, stack_pointer: u
     if next == thread.invalid_id {
         return thread.invalid_id;
     }
-    if !set_current(next) {
+    if not set_current(next) {
         return thread.invalid_id;
     }
     last_status = SchedulerStatus.ok;
@@ -298,7 +298,7 @@ pub fn exit_current(): usize {
         last_status = SchedulerStatus.not_ready;
         return thread.invalid_id;
     }
-    if !thread.mark_dead(previous) {
+    if not thread.mark_dead(previous) {
         last_status = SchedulerStatus.invalid_thread;
         return thread.invalid_id;
     }
@@ -313,7 +313,7 @@ pub fn exit_current(): usize {
     if next == thread.invalid_id {
         return thread.invalid_id;
     }
-    if !set_current(next) {
+    if not set_current(next) {
         return thread.invalid_id;
     }
     last_status = SchedulerStatus.ok;

@@ -48,7 +48,7 @@ pub struct StaticSlotMap<T, const N: usize> {
             self.last_status = status_invalid_key;
             return false;
         }
-        if !self.live[key_index] {
+        if not self.live[key_index] {
             self.last_status = status_invalid_key;
             return false;
         }
@@ -68,7 +68,7 @@ pub struct StaticSlotMap<T, const N: usize> {
         }
         var index: usize = 0;
         while index < cap {
-            if !self.live[index] {
+            if not self.live[index] {
                 self.values[index] = value;
                 self.live[index] = true;
                 self.live_count = self.live_count + 1;
@@ -89,7 +89,7 @@ pub struct StaticSlotMap<T, const N: usize> {
         }
         var index: usize = 0;
         while index < cap {
-            if !self.live[index] {
+            if not self.live[index] {
                 self.live[index] = true;
                 self.live_count = self.live_count + 1;
                 self.last_status = status_ok;
@@ -102,14 +102,14 @@ pub struct StaticSlotMap<T, const N: usize> {
     }
 
     pub fn get(self: &StaticSlotMap<T, N>, key: usize): ?T {
-        if !self.contains(key) {
+        if not self.contains(key) {
             return none;
         }
         return self.values[self.index(key)];
     }
 
     pub fn set(self: &StaticSlotMap<T, N>, key: usize, value: T): bool {
-        if !self.contains(key) {
+        if not self.contains(key) {
             return false;
         }
         self.values[self.index(key)] = value;
@@ -118,7 +118,7 @@ pub struct StaticSlotMap<T, const N: usize> {
     }
 
     pub fn remove(self: &StaticSlotMap<T, N>, key: usize): ?T {
-        if !self.contains(key) {
+        if not self.contains(key) {
             return none;
         }
         const key_index = self.index(key);

@@ -32,8 +32,8 @@ export c("cory_heap_map_virtual_page") fn cory_heap_map_virtual_page(virtual_add
     if phys_page == 0 {
         return 0;
     }
-    if !page_table.map_bootstrap_page(page_table.spec(), virtual_addr as usize, phys_page, vm.rights_kernel_rw()) {
-        if !phys.free_page(phys_page) {
+    if not page_table.map_bootstrap_page(page_table.spec(), virtual_addr as usize, phys_page, vm.rights_kernel_rw()) {
+        if not phys.free_page(phys_page) {
             return 0;
         }
         return 0;
@@ -43,7 +43,7 @@ export c("cory_heap_map_virtual_page") fn cory_heap_map_virtual_page(virtual_add
 }
 
 fn init_traps(): void {
-    if !trap_frame.verify_layout() {
+    if not trap_frame.verify_layout() {
         println("schedtest: trap frame layout mismatch");
         panic_mod.panic();
     }
@@ -70,7 +70,7 @@ fn prepare_ready_thread(): void {
     }
     const thread_b_entry = cory_schedtest_thread_b_entry_addr() as usize;
     const thread_b_stack = cory_schedtest_current_sp() as usize;
-    if !context.attach_kernel_context(
+    if not context.attach_kernel_context(
         thread_b_id,
         thread_b_entry,
         thread_b_stack,
@@ -80,15 +80,15 @@ fn prepare_ready_thread(): void {
         println("schedtest: attach context failed");
         panic_mod.panic();
     }
-    if !context.save_resume_state(thread_b_id, thread_b_entry, thread_b_stack, kernel_sstatus) {
+    if not context.save_resume_state(thread_b_id, thread_b_entry, thread_b_stack, kernel_sstatus) {
         println("schedtest: seed context failed");
         panic_mod.panic();
     }
-    if !trap_context.seed_resume_frame(arch_context, thread_b_entry, thread_b_stack, kernel_sstatus) {
+    if not trap_context.seed_resume_frame(arch_context, thread_b_entry, thread_b_stack, kernel_sstatus) {
         println("schedtest: seed frame failed");
         panic_mod.panic();
     }
-    if !scheduler.enqueue(thread_b_id) {
+    if not scheduler.enqueue(thread_b_id) {
         println("schedtest: enqueue failed");
         panic_mod.panic();
     }
@@ -102,7 +102,7 @@ export c("cory_arch_trap_entry") fn cory_arch_trap_entry(raw_frame: *TrapFrame):
         panic_mod.panic();
     }
     println("schedtest: selected thread b");
-    if !trap_context.schedule_and_restore(raw_frame) {
+    if not trap_context.schedule_and_restore(raw_frame) {
         println("schedtest: schedule restore failed");
         if trap_context.status() == trap_context.status_schedule_failed {
             println("schedtest: schedule status failed");

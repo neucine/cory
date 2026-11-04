@@ -83,7 +83,7 @@ pub fn install(owner_id: usize, capability_id: usize): usize {
         last_status = CapabilitySpaceStatus.invalid_owner;
         return invalid_slot;
     }
-    if !capability.get(capability_id).live {
+    if not capability.get(capability_id).live {
         last_status = CapabilitySpaceStatus.invalid_capability;
         return invalid_slot;
     }
@@ -108,7 +108,7 @@ pub fn get(owner_id: usize, slot: usize): usize {
         return capability.invalid_id;
     }
     const owner = owner_index(owner_id);
-    if !owner_is_valid(owner, owner_id) {
+    if not owner_is_valid(owner, owner_id) {
         last_status = CapabilitySpaceStatus.invalid_owner;
         return capability.invalid_id;
     }
@@ -117,7 +117,7 @@ pub fn get(owner_id: usize, slot: usize): usize {
         last_status = CapabilitySpaceStatus.invalid_slot;
         return capability.invalid_id;
     }
-    if !capability.get(capability_id).live {
+    if not capability.get(capability_id).live {
         clear_slot(owner, slot);
         last_status = CapabilitySpaceStatus.invalid_capability;
         return capability.invalid_id;
@@ -132,7 +132,7 @@ pub fn remove(owner_id: usize, slot: usize): bool {
         return false;
     }
     const owner = owner_index(owner_id);
-    if !owner_is_valid(owner, owner_id) {
+    if not owner_is_valid(owner, owner_id) {
         last_status = CapabilitySpaceStatus.invalid_owner;
         return false;
     }
@@ -147,7 +147,7 @@ pub fn remove(owner_id: usize, slot: usize): bool {
 
 pub fn clear_owner(owner_id: usize): bool {
     const owner = owner_index(owner_id);
-    if !owner_is_valid(owner, owner_id) {
+    if not owner_is_valid(owner, owner_id) {
         last_status = CapabilitySpaceStatus.invalid_owner;
         return false;
     }
@@ -174,7 +174,7 @@ pub fn has_rights(owner_id: usize, slot: usize, rights: CapabilityRights): bool 
 
 pub fn count(owner_id: usize): usize {
     const owner = owner_index(owner_id);
-    if !owner_is_valid(owner, owner_id) {
+    if not owner_is_valid(owner, owner_id) {
         last_status = CapabilitySpaceStatus.invalid_owner;
         return 0;
     }

@@ -92,7 +92,7 @@ pub fn allocate(owner_thread_id: usize): usize {
 
 pub fn is_live(id: usize): bool {
     const live = contexts.contains(id);
-    if !live {
+    if not live {
         last_status = status_invalid_context;
     } else {
         last_status = status_ok;
@@ -101,7 +101,7 @@ pub fn is_live(id: usize): bool {
 }
 
 pub fn release(id: usize): bool {
-    if !is_live(id) {
+    if not is_live(id) {
         return false;
     }
     const index = contexts.index(id);
@@ -115,7 +115,7 @@ pub fn release(id: usize): bool {
 }
 
 pub fn owner_thread_id(id: usize): usize {
-    if !is_live(id) {
+    if not is_live(id) {
         return 0;
     }
     last_status = status_ok;
@@ -123,7 +123,7 @@ pub fn owner_thread_id(id: usize): usize {
 }
 
 pub fn set_resume_state(id: usize, instruction_pointer: usize, stack_pointer: usize, status_flags: usize): bool {
-    if !is_live(id) {
+    if not is_live(id) {
         return false;
     }
     const index = contexts.index(id);
@@ -137,7 +137,7 @@ pub fn set_resume_state(id: usize, instruction_pointer: usize, stack_pointer: us
 }
 
 pub fn instruction_pointer(id: usize): usize {
-    if !is_live(id) {
+    if not is_live(id) {
         return 0;
     }
     last_status = status_ok;
@@ -145,7 +145,7 @@ pub fn instruction_pointer(id: usize): usize {
 }
 
 pub fn stack_pointer(id: usize): usize {
-    if !is_live(id) {
+    if not is_live(id) {
         return 0;
     }
     last_status = status_ok;
@@ -153,7 +153,7 @@ pub fn stack_pointer(id: usize): usize {
 }
 
 pub fn status_flags(id: usize): usize {
-    if !is_live(id) {
+    if not is_live(id) {
         return 0;
     }
     last_status = status_ok;

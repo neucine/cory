@@ -12,7 +12,7 @@ extern c("cory_arch_trap_init") fn cory_arch_trap_init(): void;
 extern c("cory_arch_abi_probe_value") fn cory_arch_abi_probe_value(): c_ulong;
 
 fn init_vectors(): void {
-    if !trap_frame.verify_layout() {
+    if not trap_frame.verify_layout() {
         println("timerirqtest: trap frame layout mismatch");
         panic_mod.panic();
     }
@@ -44,12 +44,12 @@ export c("cory_kernel_entry") fn cory_kernel_entry(): void {
     kernel.print_entry();
     interrupt.mask();
     init_vectors();
-    if !timer.readable() {
+    if not timer.readable() {
         println("timerirqtest: counter unavailable");
         panic_mod.panic();
     }
     interrupt.init_timer_irq();
-    if !interrupt.program_timer_after_ticks(10000) {
+    if not interrupt.program_timer_after_ticks(10000) {
         println("timerirqtest: program failed");
         panic_mod.panic();
     }

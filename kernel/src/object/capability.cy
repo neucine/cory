@@ -90,7 +90,7 @@ fn index_for_id(id: usize): usize {
     if id == invalid_id {
         return max_capabilities;
     }
-    if !capabilities.contains(id) {
+    if not capabilities.contains(id) {
         return max_capabilities;
     }
     return capabilities.index(id);
@@ -115,21 +115,21 @@ fn allocate_slot(object_id: usize, rights: CapabilityRights): usize {
 }
 
 pub fn mint(object_id: usize, rights: CapabilityRights): usize {
-    if !kernel_object.is_live(object_id) {
+    if not kernel_object.is_live(object_id) {
         last_status = CapabilityStatus.invalid_object;
         return invalid_id;
     }
-    if !rights_are_valid(rights) {
+    if not rights_are_valid(rights) {
         last_status = CapabilityStatus.invalid_rights;
         return invalid_id;
     }
-    if !kernel_object.retain(object_id) {
+    if not kernel_object.retain(object_id) {
         last_status = CapabilityStatus.invalid_object;
         return invalid_id;
     }
     const id = allocate_slot(object_id, rights);
     if id == invalid_id {
-        if !kernel_object.release(object_id) {
+        if not kernel_object.release(object_id) {
             return invalid_id;
         }
     }
@@ -159,7 +159,7 @@ pub fn duplicate(source_id: usize, rights: CapabilityRights): usize {
         last_status = CapabilityStatus.missing_duplicate_right;
         return invalid_id;
     }
-    if !rights_are_valid(rights) {
+    if not rights_are_valid(rights) {
         last_status = CapabilityStatus.invalid_rights;
         return invalid_id;
     }
@@ -183,7 +183,7 @@ pub fn release(id: usize): bool {
         last_status = CapabilityStatus.invalid_capability;
         return false;
     }
-    if !kernel_object.release(object_id) {
+    if not kernel_object.release(object_id) {
         last_status = CapabilityStatus.invalid_object;
         return false;
     }
@@ -205,7 +205,7 @@ pub fn has_rights(id: usize, rights: CapabilityRights): bool {
         last_status = CapabilityStatus.invalid_capability;
         return false;
     }
-    if !rights_are_valid(rights) {
+    if not rights_are_valid(rights) {
         last_status = CapabilityStatus.invalid_rights;
         return false;
     }

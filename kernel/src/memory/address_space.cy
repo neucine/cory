@@ -98,7 +98,7 @@ fn index_for_id(id: usize): usize {
     if id == invalid_id {
         return max_address_spaces;
     }
-    if !spaces.contains(id) {
+    if not spaces.contains(id) {
         return max_address_spaces;
     }
     return spaces.index(id);
@@ -123,7 +123,7 @@ fn allocate_slot(kind: AddressSpaceKind, root: usize, user_base: usize, user_end
     }
     const capability_id = capability.mint(object_id, rights_for_kind(kind));
     if capability_id == capability.invalid_id {
-        if !kernel_object.release(object_id) {
+        if not kernel_object.release(object_id) {
             return invalid_id;
         }
         last_status = AddressSpaceStatus.capability_allocation_failed;
@@ -131,10 +131,10 @@ fn allocate_slot(kind: AddressSpaceKind, root: usize, user_base: usize, user_end
     }
     const id = spaces.reserve();
     if id == invalid_id {
-        if !capability.release(capability_id) {
+        if not capability.release(capability_id) {
             return invalid_id;
         }
-        if !kernel_object.release(object_id) {
+        if not kernel_object.release(object_id) {
             return invalid_id;
         }
         last_status = AddressSpaceStatus.table_full;
@@ -219,11 +219,11 @@ pub fn release(id: usize): bool {
         last_status = AddressSpaceStatus.active_space;
         return false;
     }
-    if !capability.release(entry.capability_id) {
+    if not capability.release(entry.capability_id) {
         last_status = AddressSpaceStatus.invalid_capability;
         return false;
     }
-    if !kernel_object.release(entry.object_id) {
+    if not kernel_object.release(entry.object_id) {
         last_status = AddressSpaceStatus.invalid_id;
         return false;
     }
@@ -296,7 +296,7 @@ pub fn capability_has_rights(id: usize, rights: CapabilityRights): bool {
 
 fn capability_authorizes(index: usize, cap_id: usize, required_rights: CapabilityRights): bool {
     const cap = capability.get(cap_id);
-    if !cap.live {
+    if not cap.live {
         last_status = AddressSpaceStatus.invalid_capability;
         return false;
     }
@@ -304,7 +304,7 @@ fn capability_authorizes(index: usize, cap_id: usize, required_rights: Capabilit
         last_status = AddressSpaceStatus.capability_object_mismatch;
         return false;
     }
-    if !capability.has_rights(cap_id, required_rights) {
+    if not capability.has_rights(cap_id, required_rights) {
         last_status = AddressSpaceStatus.capability_right_missing;
         return false;
     }
@@ -389,7 +389,7 @@ pub fn capability_can_map_user_page(cap_id: usize, id: usize, virt: usize, phys:
         last_status = AddressSpaceStatus.invalid_id;
         return false;
     }
-    if !capability_authorizes(index, cap_id, CapabilityRights.map) {
+    if not capability_authorizes(index, cap_id, CapabilityRights.map) {
         return false;
     }
     if spaces.values[index].kind != AddressSpaceKind.user {
@@ -412,7 +412,7 @@ pub fn capability_accepts_user_mapping_policy(cap_id: usize, id: usize, virt: us
         last_status = AddressSpaceStatus.invalid_id;
         return false;
     }
-    if !capability_authorizes(index, cap_id, CapabilityRights.map) {
+    if not capability_authorizes(index, cap_id, CapabilityRights.map) {
         return false;
     }
     if spaces.values[index].kind != AddressSpaceKind.user {
@@ -431,7 +431,7 @@ pub fn capability_can_map_kernel_page(cap_id: usize, id: usize, virt: usize, phy
         last_status = AddressSpaceStatus.invalid_id;
         return false;
     }
-    if !capability_authorizes(index, cap_id, CapabilityRights.map) {
+    if not capability_authorizes(index, cap_id, CapabilityRights.map) {
         return false;
     }
     if spaces.values[index].kind != AddressSpaceKind.kernel {

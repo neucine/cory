@@ -29,7 +29,7 @@ fn run_static_slot_map_tests(): void {
     if map.generation(first) != 0 {
         fail("selftest: static slot map first generation");
     }
-    if !map.contains(first) {
+    if not map.contains(first) {
         fail("selftest: static slot map first contains");
     }
     if map.get(first) is value {
@@ -39,7 +39,7 @@ fn run_static_slot_map_tests(): void {
     } else {
         fail("selftest: static slot map first get none");
     }
-    if !map.set(first, 12) {
+    if not map.set(first, 12) {
         fail("selftest: static slot map first set");
     }
     if map.get(first) is value {

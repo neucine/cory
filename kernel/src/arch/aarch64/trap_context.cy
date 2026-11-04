@@ -22,7 +22,7 @@ fn index_for_arch_context(arch_context_id: usize): usize {
     if index >= arch_context.max_contexts {
         return arch_context.max_contexts;
     }
-    if !arch_context.is_live(arch_context_id) {
+    if not arch_context.is_live(arch_context_id) {
         return arch_context.max_contexts;
     }
     return index;
@@ -53,7 +53,7 @@ fn write_arch_frame(arch_context_id: usize, raw_frame: *TrapFrame): bool {
     if index >= arch_context.max_contexts {
         return false;
     }
-    if !saved_frame_valid[index] {
+    if not saved_frame_valid[index] {
         return false;
     }
     trap_frame.write_frame(raw_frame, saved_frames[index]);
@@ -79,7 +79,7 @@ fn write_kernel_resume_state(thread_context: context.ThreadContext, raw_frame: *
 pub fn schedule_next_from_trap_frame(raw_frame: *TrapFrame): usize {
     const current_context = context.get(scheduler.current());
     if current_context.id != context.invalid_id {
-        if !save_arch_frame(
+        if not save_arch_frame(
             current_context.arch_context_id,
             raw_frame,
             trap_frame.instruction_pointer_from_frame(raw_frame)
@@ -97,7 +97,7 @@ pub fn schedule_next_from_trap_frame(raw_frame: *TrapFrame): usize {
 fn schedule_next_from_trap_frame_to_front(raw_frame: *TrapFrame): usize {
     const current_context = context.get(scheduler.current());
     if current_context.id != context.invalid_id {
-        if !save_arch_frame(
+        if not save_arch_frame(
             current_context.arch_context_id,
             raw_frame,
             trap_frame.instruction_pointer_from_frame(raw_frame)
@@ -138,7 +138,7 @@ pub fn schedule_and_restore(raw_frame: *TrapFrame): bool {
         last_status = status_schedule_failed;
         return false;
     }
-    if !write_resume_state_to_frame(next, raw_frame) {
+    if not write_resume_state_to_frame(next, raw_frame) {
         return false;
     }
     cory_switch_thread_address_space(next as c_ulong);
@@ -153,7 +153,7 @@ pub fn schedule_and_restore_current_to_front(raw_frame: *TrapFrame): bool {
         last_status = status_schedule_failed;
         return false;
     }
-    if !write_resume_state_to_frame(next, raw_frame) {
+    if not write_resume_state_to_frame(next, raw_frame) {
         return false;
     }
     cory_switch_thread_address_space(next as c_ulong);
@@ -165,7 +165,7 @@ pub fn schedule_and_restore_current_to_front(raw_frame: *TrapFrame): bool {
 pub fn block_current_and_restore(raw_frame: *TrapFrame, resume_instruction_pointer: usize): bool {
     const current_context = context.get(scheduler.current());
     if current_context.id != context.invalid_id {
-        if !save_arch_frame(current_context.arch_context_id, raw_frame, resume_instruction_pointer) {
+        if not save_arch_frame(current_context.arch_context_id, raw_frame, resume_instruction_pointer) {
             last_status = status_schedule_failed;
             return false;
         }
@@ -179,7 +179,7 @@ pub fn block_current_and_restore(raw_frame: *TrapFrame, resume_instruction_point
         last_status = status_schedule_failed;
         return false;
     }
-    if !write_resume_state_to_frame(next, raw_frame) {
+    if not write_resume_state_to_frame(next, raw_frame) {
         return false;
     }
     cory_switch_thread_address_space(next as c_ulong);
@@ -194,7 +194,7 @@ pub fn exit_current_and_restore(raw_frame: *TrapFrame): bool {
         last_status = status_schedule_failed;
         return false;
     }
-    if !write_resume_state_to_frame(next, raw_frame) {
+    if not write_resume_state_to_frame(next, raw_frame) {
         return false;
     }
     cory_switch_thread_address_space(next as c_ulong);
