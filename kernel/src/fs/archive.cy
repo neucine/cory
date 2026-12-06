@@ -23,7 +23,7 @@ fn archive_size(): usize {
 
 fn archive_word(offset: usize): usize {
     unchecked {
-        return *((archive_base() + offset) as! *usize);
+        return *((archive_base() + offset) as~ *usize);
     }
 }
 
@@ -47,7 +47,7 @@ fn record_offset(record_index: usize): usize {
 
 fn record_path_byte(record_index: usize, offset: usize): u8 {
     unchecked {
-        return *((archive_base() + record_offset(record_index) + offset) as! *u8);
+        return *((archive_base() + record_offset(record_index) + offset) as~ *u8);
     }
 }
 
@@ -73,7 +73,7 @@ fn record_path_len(record_index: usize): usize {
 
 fn user_byte(addr: usize, offset: usize): u8 {
     unchecked {
-        return *((addr + offset) as! *u8);
+        return *((addr + offset) as~ *u8);
     }
 }
 
@@ -235,7 +235,7 @@ fn copy_dir_listing_to_user(record_index: usize, out: usize, max_len: usize, off
     var copied: usize = 0;
     unchecked {
         while offset + copied < listing_len and copied < max_len {
-            *((out + copied) as! *u8) = listing_byte_for_dir(record_index, offset + copied);
+            *((out + copied) as~ *u8) = listing_byte_for_dir(record_index, offset + copied);
             copied = copied + 1;
         }
     }
@@ -251,7 +251,7 @@ fn copy_file_to_user(record_index: usize, out: usize, max_len: usize, offset: us
     var copied: usize = 0;
     unchecked {
         while offset + copied < len and copied < max_len {
-            *((out + copied) as! *u8) = *((archive_base() + data_offset + offset + copied) as! *u8);
+            *((out + copied) as~ *u8) = *((archive_base() + data_offset + offset + copied) as~ *u8);
             copied = copied + 1;
         }
     }

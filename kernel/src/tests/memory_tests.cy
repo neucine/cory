@@ -270,7 +270,7 @@ pub fn run_heap_virtual_tests(map: Layout, spec: Spec): void {
         fail("selftest: heap virtual grow high");
     }
     unchecked {
-        const ptr = grown as! *u8;
+        const ptr = grown as~ *u8;
         *ptr = 0x5a;
         if *ptr != 0x5a {
             fail("selftest: heap virtual grow touch");

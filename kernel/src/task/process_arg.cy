@@ -98,7 +98,7 @@ pub fn set_from_user(arch: i32, source_process_id: usize, target_process_id: usi
     unchecked {
         var offset: usize = 0;
         while offset < len {
-            entry.bytes[offset] = *((addr + offset) as! *u8);
+            entry.bytes[offset] = *((addr + offset) as~ *u8);
             offset = offset + 1;
         }
     }
@@ -128,7 +128,7 @@ pub fn read_to_user(arch: i32, process_id: usize, addr: usize, max_len: usize, s
     unchecked {
         var offset: usize = 0;
         while offset < len {
-            *((addr + offset) as! *u8) = args[index].bytes[offset];
+            *((addr + offset) as~ *u8) = args[index].bytes[offset];
             offset = offset + 1;
         }
     }

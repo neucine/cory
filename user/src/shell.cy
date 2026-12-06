@@ -41,14 +41,14 @@ fn write_prompt(buffer: *Buffer): void {
         (*buffer).bytes[4] = 62;
         (*buffer).bytes[5] = 32;
     }
-    const written = syscall.console_write(buffer as! *c_uchar, 6);
+    const written = syscall.console_write(buffer as~ *c_uchar, 6);
 }
 
 fn write_newline(): void {
     var message = new NewlineMessage {
         bytes: [10, 0],
     };
-    const written = syscall.console_write(message.ptr() as! *c_uchar, 1);
+    const written = syscall.console_write(message.ptr() as~ *c_uchar, 1);
 }
 
 fn write_banner(): void {
@@ -66,7 +66,7 @@ fn write_banner(): void {
             0,
         ],
     };
-    const written = syscall.console_write(message.ptr() as! *c_uchar, 57);
+    const written = syscall.console_write(message.ptr() as~ *c_uchar, 57);
 }
 
 fn write_help(): void {
@@ -82,14 +82,14 @@ fn write_help(): void {
             '\n', 0,
         ],
     };
-    const written = syscall.console_write(message.ptr() as! *c_uchar, 57);
+    const written = syscall.console_write(message.ptr() as~ *c_uchar, 57);
 }
 
 fn write_exit(): void {
     var message = new ExitMessage {
         bytes: ['s', 'h', 'e', 'l', 'l', ':', ' ', 'e', 'x', 'i', 't', '\n', 0],
     };
-    const written = syscall.console_write(message.ptr() as! *c_uchar, 12);
+    const written = syscall.console_write(message.ptr() as~ *c_uchar, 12);
 }
 
 fn write_unknown(): void {
@@ -100,7 +100,7 @@ fn write_unknown(): void {
             'o', 'm', 'm', 'a', 'n', 'd', '\n', 0,
         ],
     };
-    const written = syscall.console_write(message.ptr() as! *c_uchar, 23);
+    const written = syscall.console_write(message.ptr() as~ *c_uchar, 23);
 }
 
 fn trimmed_len(buffer: &Buffer, len: usize): usize {
@@ -203,7 +203,7 @@ fn copy_argument(buffer: &Buffer, start: usize, len: usize, arg: *ArgumentBuffer
 }
 
 fn run_path(path: *ProgramPath, path_len: usize, arg_ptr: *c_uchar, arg_len: usize): bool {
-    const process_id = syscall.process_spawn_path(path as! *c_uchar, path_len as c_ulong, arg_ptr, arg_len as c_ulong);
+    const process_id = syscall.process_spawn_path(path as~ *c_uchar, path_len as c_ulong, arg_ptr, arg_len as c_ulong);
     if process_id == 0 {
         return false;
     }
@@ -224,7 +224,7 @@ fn run_command(buffer: &Buffer, len: usize): bool {
     var path = new ProgramPath {
         bytes: [0] ** 21,
     };
-    copy_command_path(buffer, name_start, name_len, path.ptr() as! *ProgramPath);
+    copy_command_path(buffer, name_start, name_len, path.ptr() as~ *ProgramPath);
     const path_len = name_len + 5;
     const arg_start = next_token_start(buffer, name_end, len);
     if arg_start < len {
@@ -232,10 +232,10 @@ fn run_command(buffer: &Buffer, len: usize): bool {
         var arg = new ArgumentBuffer {
             bytes: [0] ** 64,
         };
-        copy_argument(buffer, arg_start, arg_len, arg.ptr() as! *ArgumentBuffer);
-        return run_path(path.ptr() as! *ProgramPath, path_len, arg.ptr() as! *c_uchar, arg_len);
+        copy_argument(buffer, arg_start, arg_len, arg.ptr() as~ *ArgumentBuffer);
+        return run_path(path.ptr() as~ *ProgramPath, path_len, arg.ptr() as~ *c_uchar, arg_len);
     }
-    return run_path(path.ptr() as! *ProgramPath, path_len, 0 as! *c_uchar, 0);
+    return run_path(path.ptr() as~ *ProgramPath, path_len, 0 as~ *c_uchar, 0);
 }
 
 export c("cory_user_main") fn cory_user_main(): void {
@@ -249,8 +249,8 @@ export c("cory_user_main") fn cory_user_main(): void {
     var name_len: usize = 0;
     write_banner();
     while true {
-        write_prompt(buffer.ptr() as! *Buffer);
-        read_len = syscall.console_read(buffer.ptr() as! *c_uchar, 64) as usize;
+        write_prompt(buffer.ptr() as~ *Buffer);
+        read_len = syscall.console_read(buffer.ptr() as~ *c_uchar, 64) as usize;
         command_len = trimmed_len(buffer, read_len);
         name_start = first_token_start(buffer, command_len);
         name_end = first_token_end(buffer, name_start, command_len);

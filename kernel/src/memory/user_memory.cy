@@ -71,7 +71,7 @@ pub fn write_to_console_from_user(arch: i32, process_id: usize, addr: usize, len
     unchecked {
         var index: usize = 0;
         while index < len {
-            console.putc(*((addr + index) as! *u8));
+            console.putc(*((addr + index) as~ *u8));
             index = index + 1;
         }
     }
@@ -84,7 +84,7 @@ pub fn write_byte_to_user(arch: i32, process_id: usize, addr: usize, value: usiz
         return false;
     }
     unchecked {
-        *((addr) as! *u8) = value as u8;
+        *((addr) as~ *u8) = value as u8;
     }
     last_status = UserMemoryStatus.ok;
     return true;
@@ -111,7 +111,7 @@ fn echo_pending_line(addr: usize, echoed: usize, copied: usize): usize {
     unchecked {
         var index = echoed;
         while index < copied {
-            console.putc(*((addr + index) as! *u8));
+            console.putc(*((addr + index) as~ *u8));
             index = index + 1;
         }
     }
@@ -148,7 +148,7 @@ pub fn read_line_from_console_to_user(arch: i32, process_id: usize, addr: usize,
                 continue;
             }
             const normalized = normalize_line_byte(next);
-            *((addr + copied) as! *u8) = normalized as u8;
+            *((addr + copied) as~ *u8) = normalized as u8;
             copied = copied + 1;
             if normalized == console.newline {
                 echoed = echo_pending_line(addr, echoed, copied);
@@ -188,7 +188,7 @@ pub fn read_line_blocking_from_console_to_user(arch: i32, process_id: usize, add
                 continue;
             }
             const normalized = normalize_line_byte(next);
-            *((addr + copied) as! *u8) = normalized as u8;
+            *((addr + copied) as~ *u8) = normalized as u8;
             copied = copied + 1;
             if normalized == console.newline {
                 echoed = echo_pending_line(addr, echoed, copied);

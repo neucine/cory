@@ -95,14 +95,14 @@ fn table_entry_addr(table_phys: PhysAddr, entry_index: usize, spec: Spec): usize
 
 fn write_entry(page_index: usize, entry_index: usize, spec: Spec, raw: usize): void {
     unchecked {
-        const ptr = entry_addr(page_index, entry_index, spec) as! *usize;
+        const ptr = entry_addr(page_index, entry_index, spec) as~ *usize;
         *ptr = raw;
     }
 }
 
 fn read_entry(page_index: usize, entry_index: usize, spec: Spec): usize {
     unchecked {
-        const ptr = entry_addr(page_index, entry_index, spec) as! *usize;
+        const ptr = entry_addr(page_index, entry_index, spec) as~ *usize;
         return *ptr;
     }
 }
@@ -531,7 +531,7 @@ pub fn write_table_entry(table_phys: PhysAddr, entry_index: usize, spec: Spec, e
         return false;
     }
     unchecked {
-        const ptr = table_entry_addr(table_phys, entry_index, spec) as! *usize;
+        const ptr = table_entry_addr(table_phys, entry_index, spec) as~ *usize;
         *ptr = entry_raw;
     }
     return true;
@@ -545,7 +545,7 @@ pub fn read_table_entry(table_phys: PhysAddr, entry_index: usize, spec: Spec): u
         return 0;
     }
     unchecked {
-        const ptr = table_entry_addr(table_phys, entry_index, spec) as! *usize;
+        const ptr = table_entry_addr(table_phys, entry_index, spec) as~ *usize;
         return *ptr;
     }
 }

@@ -3,11 +3,11 @@ extern c("__bss_end") const __bss_end: *u8;
 
 fn zero_region(start: *u8, end: *u8): void {
     unchecked {
-        var addr: usize = start as! usize;
-        const limit: usize = end as! usize;
+        var addr: usize = start as~ usize;
+        const limit: usize = end as~ usize;
         const zero: u8 = 0;
         while addr < limit {
-            const byte_ptr: *u8 = addr as! *u8;
+            const byte_ptr: *u8 = addr as~ *u8;
             *byte_ptr = zero;
             addr = addr + 1;
         }

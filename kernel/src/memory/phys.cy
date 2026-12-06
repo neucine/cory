@@ -46,14 +46,14 @@ fn div_round_up(value: usize, divisor: usize): usize {
 
 fn bitmap_read(byte_index: usize): u8 {
     unchecked {
-        const ptr = (bitmap_addr + byte_index) as! *u8;
+        const ptr = (bitmap_addr + byte_index) as~ *u8;
         return *ptr;
     }
 }
 
 fn bitmap_write(byte_index: usize, value: u8): void {
     unchecked {
-        const ptr = (bitmap_addr + byte_index) as! *u8;
+        const ptr = (bitmap_addr + byte_index) as~ *u8;
         *ptr = value;
     }
 }

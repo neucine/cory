@@ -25,7 +25,8 @@ var input_tail: usize = 0;
 var input_count: usize = 0;
 
 pub fn init(): void {
-    io.install_writer(write, none);
+    io.install_stdout_writer(write, none);
+    io.install_stderr_writer(write, none);
     input_head = 0;
     input_tail = 0;
     input_count = 0;
@@ -133,14 +134,15 @@ pub fn println_hex(value: usize): void {
     putc(10);
 }
 
-export c fn write(ptr: *c_char, len: c_llong, ctx: ?*c_void): void {
+export c fn write(ptr: *c_char, len: c_llong, ctx: ?*c_void): c_llong {
     unchecked {
-        var addr: usize = ptr as! usize;
+        var addr: usize = ptr as~ usize;
         const end: usize = addr + (len as usize);
         while addr < end {
-            const ch: u8 = *(addr as! *u8);
+            const ch: u8 = *(addr as~ *u8);
             putc(ch);
             addr = addr + 1;
         }
     }
+    return len;
 }

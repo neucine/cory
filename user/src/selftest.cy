@@ -13,7 +13,7 @@ export c("cory_user_main") fn cory_user_main(): void {
             'a', 'n', ' ', 'o', 'k', '\n', 0,
         ],
     };
-    const written = syscall.debug_write(message.ptr() as! *c_uchar, 30);
+    const written = syscall.debug_write(message.ptr() as~ *c_uchar, 30);
     syscall.exit(7);
 }
 

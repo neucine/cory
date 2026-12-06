@@ -11,13 +11,13 @@ const no_input: usize = 256;
 
 fn data(): *volatile Data {
     unchecked {
-        return 0x09000000 as! *volatile Data;
+        return 0x09000000 as~ *volatile Data;
     }
 }
 
 fn flag_register(): *volatile Flags {
     unchecked {
-        return 0x09000018 as! *volatile Flags;
+        return 0x09000018 as~ *volatile Flags;
     }
 }
 

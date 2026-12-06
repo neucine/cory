@@ -18,7 +18,7 @@ pub const spurious_intid = 1023;
 
 fn register(address: usize): *volatile Register {
     unchecked {
-        return address as! *volatile Register;
+        return address as~ *volatile Register;
     }
 }
 

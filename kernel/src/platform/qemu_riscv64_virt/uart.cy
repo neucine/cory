@@ -11,13 +11,13 @@ const no_input: usize = 256;
 
 fn data(): *volatile Data {
     unchecked {
-        return 0x10000000 as! *volatile Data;
+        return 0x10000000 as~ *volatile Data;
     }
 }
 
 fn line_status(): *volatile LineStatus {
     unchecked {
-        return 0x10000005 as! *volatile LineStatus;
+        return 0x10000005 as~ *volatile LineStatus;
     }
 }
 

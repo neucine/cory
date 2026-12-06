@@ -10,7 +10,7 @@ pub const bin_prefix_len: usize = 5;
 
 fn user_byte(addr: usize, offset: usize): u8 {
     unchecked {
-        return *((addr + offset) as! *u8);
+        return *((addr + offset) as~ *u8);
     }
 }
 

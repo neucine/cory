@@ -206,7 +206,7 @@ fn load_image_from_header_with_activation(header_phys: usize, activate_process: 
         return empty_image(activate_process);
     }
     unchecked {
-        const header = header_phys as! *UserImageHeader;
+        const header = header_phys as~ *UserImageHeader;
         if (*header).magic as usize != image_magic {
             return empty_image(activate_process);
         }
@@ -232,7 +232,7 @@ pub fn image_header_is_valid(header_phys: usize): bool {
         return false;
     }
     unchecked {
-        const header = header_phys as! *UserImageHeader;
+        const header = header_phys as~ *UserImageHeader;
         if (*header).magic as usize != image_magic {
             return false;
         }
@@ -248,7 +248,7 @@ pub fn image_header_entry_phys(header_phys: usize): usize {
         return 0;
     }
     unchecked {
-        const header = header_phys as! *UserImageHeader;
+        const header = header_phys as~ *UserImageHeader;
         return header_phys + ((*header).entry_offset as usize);
     }
 }
@@ -258,7 +258,7 @@ pub fn image_header_code_size(header_phys: usize): usize {
         return 0;
     }
     unchecked {
-        const header = header_phys as! *UserImageHeader;
+        const header = header_phys as~ *UserImageHeader;
         return (*header).code_size as usize;
     }
 }
@@ -268,7 +268,7 @@ pub fn image_header_stack_pages(header_phys: usize): usize {
         return 0;
     }
     unchecked {
-        const header = header_phys as! *UserImageHeader;
+        const header = header_phys as~ *UserImageHeader;
         return (*header).stack_pages as usize;
     }
 }

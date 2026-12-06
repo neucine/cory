@@ -34,7 +34,7 @@ pub fn align_up(value: usize, alignment: usize): usize {
 
 pub fn init(memory_end: usize, page_size: usize): void {
     unchecked {
-        heap_start = align_up(__kernel_end as! usize, page_size);
+        heap_start = align_up(__kernel_end as~ usize, page_size);
     }
     heap_next = heap_start;
     heap_end = memory_end;

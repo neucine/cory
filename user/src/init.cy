@@ -34,7 +34,7 @@ fn write_debug_message(): void {
             '\n', 0,
         ],
     };
-    const written = syscall.debug_write(message.ptr() as! *c_uchar, 33);
+    const written = syscall.debug_write(message.ptr() as~ *c_uchar, 33);
 }
 
 fn write_current_message(): void {
@@ -47,7 +47,7 @@ fn write_current_message(): void {
             0,
         ],
     };
-    const written = syscall.debug_write(message.ptr() as! *c_uchar, 32);
+    const written = syscall.debug_write(message.ptr() as~ *c_uchar, 32);
 }
 
 fn write_selftest_wait_message(): void {
@@ -60,7 +60,7 @@ fn write_selftest_wait_message(): void {
             ' ', 'i', 'n', 'i', 't', '\n', 0,
         ],
     };
-    const written = syscall.debug_write(message.ptr() as! *c_uchar, 38);
+    const written = syscall.debug_write(message.ptr() as~ *c_uchar, 38);
 }
 
 fn write_shell_wait_message(): void {
@@ -73,11 +73,11 @@ fn write_shell_wait_message(): void {
             'i', 't', '\n', 0,
         ],
     };
-    const written = syscall.debug_write(message.ptr() as! *c_uchar, 35);
+    const written = syscall.debug_write(message.ptr() as~ *c_uchar, 35);
 }
 
 fn run_path(path_ptr: *c_uchar, path_len: c_ulong): c_ulong {
-    const process_id = syscall.process_spawn_path(path_ptr, path_len, 0 as! *c_uchar, 0);
+    const process_id = syscall.process_spawn_path(path_ptr, path_len, 0 as~ *c_uchar, 0);
     const exit_code = syscall.process_wait(process_id, 1);
     return exit_code;
 }
@@ -86,14 +86,14 @@ fn run_selftest(): c_ulong {
     var path = new SelftestPath {
         bytes: ['/', 'b', 'i', 'n', '/', 's', 'e', 'l', 'f', 't', 'e', 's', 't', 0],
     };
-    return run_path(path.ptr() as! *c_uchar, 13);
+    return run_path(path.ptr() as~ *c_uchar, 13);
 }
 
 fn run_shell(): c_ulong {
     var path = new ShellPath {
         bytes: ['/', 'b', 'i', 'n', '/', 's', 'h', 'e', 'l', 'l', 0],
     };
-    return run_path(path.ptr() as! *c_uchar, 10);
+    return run_path(path.ptr() as~ *c_uchar, 10);
 }
 
 export c("cory_user_main") fn cory_user_main(): void {
