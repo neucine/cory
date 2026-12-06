@@ -1,210 +1,33 @@
 # Cory
 
-**Cory** is a tiny [Cyna](https://cyna.dev)-native kernel substrate for
-controlled hardware and product-specific operating environments.
+Cory is a small operating system kernel written in
+[Cyna](https://cyna.dev). It boots in QEMU on AArch64 and RISC-V64 and starts a
+simple command shell. The project is experimental.
 
-It is pronounced **Core-ry**.
+## Get started
 
-Cory is not trying to become a Linux replacement, a Unix clone, a desktop OS, or
-a general-purpose server platform. It is a focused kernel foundation for devices
-where the OS personality should be small, explicit, capability-oriented, and
-close to the hardware.
-
-## Why Cory Exists
-
-Cory is a place to prove Cyna as a systems programming language under the kind
-of pressure kernels create: freestanding code, explicit memory layout, CPU trap
-frames, page tables, interrupt delivery, object authority, and careful
-cross-architecture boundaries.
-
-The project is deliberately narrow. A smaller kernel surface makes it possible
-to keep hardware policy, authority, scheduling, and data movement understandable
-as the system grows.
-
-```text
-Neucine  — ecosystem / organization
-Cyna     — systems programming language
-Cory     — Cyna-native kernel substrate
-```
-
-## What Works Today
-
-Cory currently boots on both initial QEMU targets and exercises real kernel
-bring-up paths:
-
-- **AArch64** on `qemu-system-aarch64 -machine virt`
-- **RISC-V64** on `qemu-system-riscv64 -machine virt`
-
-Cory now reaches a small interactive userspace on both QEMU targets. The normal
-boot path initializes kernel memory, page tables, objects, capabilities,
-process/thread metadata, scheduler state, traps, timers, and user address-space
-handoff, then starts an init program that launches a shell.
-
-User programs are written in Cyna under `user/`, built into the small Cory user
-image format, packed into an initramfs image, and mounted by the kernel at
-boot. The current filesystem exposes `/bin` and `/etc`, with `/bin` containing
-the first command programs:
-
-```text
-cat
-echo
-ls
-ps
-selftest
-shell
-```
-
-The shell is intentionally tiny, but it proves a real path through user/kernel
-boundaries: debug output, current process/thread lookup, process spawn,
-wait/reap, filesystem reads, directory listing, argument passing, and process
-exit all cross through decoded syscalls on both architectures.
-
-Still intentionally missing:
-
-- long-running scheduler workloads
-- a standard executable format such as ELF
-- IPC
-- shared buffers
-
-That gap is the point of the next phase: grow the kernel upward only after the
-authority and scheduling foundations are real enough to carry it.
-
-## Design Shape
-
-Cory is organized around a few firm boundaries:
-
-```text
-kernel/               Kernel project, manifests, source, and build outputs
-kernel/src/           Platform-neutral kernel source
-kernel/src/arch/      CPU architecture entry, traps, contexts, and page tables
-kernel/src/memory/    Physical memory, heap, VM, page tables, address spaces
-kernel/src/object/    Kernel object identity and capability authority
-kernel/src/task/      Processes, threads, contexts, scheduling metadata
-kernel/src/platform/  Board startup, memory maps, console, timers, interrupts
-kernel/src/tests/     Kernel selftests and opt-in QEMU probe entrypoints
-user/                 User program project sources, manifests, and startup stubs
-```
-
-The detailed architecture walk-through lives in
-[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). The canonical design record is
-[`docs/SPEC.md`](docs/SPEC.md).
-
-## Architecture Tracks
-
-Cory currently maintains two architecture tracks:
-
-```text
-AArch64
-RISC-V64
-```
-
-Development currently happens in QEMU so both architecture paths can stay
-honest while the kernel is still small.
-
-## Build And Run
-
-You need Cyna 0.4.0 and QEMU for the target you want to boot. `tools/dev.sh`
-uses `cyna` on `PATH`; set `CYNA` to a specific 0.4.0 compiler if needed.
-Record any Cyna capability or compiler gap in the sibling Cyna repository's
-`docs/LANGUAGE_GAPS.md`, with the affected Cory target and a minimal
-reproduction. Cory does not keep a separate Cyna gap log.
-
-The check runner builds user programs, packs the initramfs, builds the kernel,
-boots QEMU, sends a short shell script, and verifies the expected serial output:
+Install Cyna 0.7.0 and QEMU for the architecture you want to run. Put `cyna` on
+your `PATH`, then clone the repository:
 
 ```sh
+git clone https://github.com/neucine/cory.git
+cd cory
 tools/dev.sh normal
-tools/dev.sh all
 ```
 
-For manual builds, build the user programs/initramfs first or use the check
-runner once to generate them:
-
-```sh
-cyna version
-cyna check kernel/cyna.toml --build aarch64
-cyna build kernel/cyna.toml --build aarch64
-cyna check kernel/cyna.toml --build riscv64
-cyna build kernel/cyna.toml --build riscv64
-```
-
-Expected normal outputs:
-
-```text
-kernel/build/cory-aarch64
-kernel/build/cory-aarch64.elf
-kernel/build/cory-aarch64.bin
-kernel/build/cory-riscv64
-kernel/build/cory-riscv64.elf
-kernel/build/cory-riscv64.bin
-```
-
-Boot the normal images manually:
-
-```sh
-qemu-system-aarch64 -machine virt -cpu cortex-a53 -display none -serial stdio -monitor none -kernel kernel/build/cory-aarch64.elf
-qemu-system-riscv64 -machine virt -display none -serial stdio -monitor none -bios none -kernel kernel/build/cory-riscv64.elf
-```
-
-Or use the developer runner to launch an existing image:
-
-```sh
-tools/dev.sh run-aarch64
-tools/dev.sh run-riscv64
-```
-
-To rebuild the selected target before launching QEMU:
+The check builds the user programs and kernel, boots QEMU, runs a short shell
+script, and verifies its output. To open the shell yourself, run:
 
 ```sh
 tools/dev.sh build-run-aarch64
-tools/dev.sh build-run-riscv64
 ```
 
-Use `Ctrl-c` to quit these interactive QEMU runs.
+Use `tools/dev.sh build-run-riscv64` for RISC-V64. Press `Ctrl-C` to leave QEMU.
+Set `CYNA=/path/to/cyna` if the compiler is outside your `PATH`.
 
-Use a different compiler binary with:
+## What works
 
-```sh
-CYNA=/path/to/cyna tools/dev.sh all
-```
+The shell can list files, print text, show processes, and start user programs.
+Cory currently runs in QEMU; it has no general hardware support yet.
 
-## Probe Images
-
-Cory keeps deliberate fault and restore experiments out of normal boot. The
-check runner builds temporary opt-in manifests for those probe images, boots
-them under QEMU, and checks for expected output.
-
-Available probe groups:
-
-```text
-tools/dev.sh traps       # deliberate trap capture on both targets
-tools/dev.sh restore     # exception return with eret/sret on both targets
-tools/dev.sh sched       # trap-driven scheduler handoff on both targets
-tools/dev.sh timerirq    # timer interrupt delivery on both targets
-tools/dev.sh timerdiag   # AArch64 diagnostic tick policy
-tools/dev.sh timersched  # timer-driven scheduler handoff on both targets
-tools/dev.sh normalsched # AArch64 normal IRQ scheduler path
-tools/dev.sh userret     # probe-only user-mode exception return
-```
-
-For a full list of individual commands, run:
-
-```sh
-tools/dev.sh
-```
-
-## Reading Path
-
-Start here:
-
-1. [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the current codebase
-2. [`docs/SPEC.md`](docs/SPEC.md) for the design intent
-3. [`tools/dev.sh`](tools/dev.sh) for the executable validation matrix
-4. `kernel/src/platform/*/main.cy` for each target's boot composition
-
-## GitHub Language Stats
-
-GitHub Linguist does not have first-class Cyna support yet, and `.cy` is
-currently claimed by Cycript in Linguist's language database. This repository
-uses `.gitattributes` to mark `.cy` files as Cyna while excluding them from
-GitHub language percentages until Cyna is supported upstream.
+For the available build and test commands, run `tools/dev.sh` without arguments.
