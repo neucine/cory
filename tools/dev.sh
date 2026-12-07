@@ -4,8 +4,8 @@ set -eu
 CYNA="${CYNA:-cyna}"
 QEMU_TIMEOUT="${QEMU_TIMEOUT:-15}"
 
-if [ "$("$CYNA" version 2>&1)" != "cyna 0.7.0" ]; then
-  printf '%s\n' 'Cory requires Cyna 0.7.0; set CYNA to the release compiler' >&2
+if [ "$("$CYNA" version 2>&1)" != "cyna 0.8.0" ]; then
+  printf '%s\n' 'Cory requires Cyna 0.8.0; set CYNA to the release compiler' >&2
   exit 1
 fi
 

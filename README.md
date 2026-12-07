@@ -6,7 +6,7 @@ simple command shell. The project is experimental.
 
 ## Get started
 
-Install Cyna 0.7.0 and QEMU for the architecture you want to run. Put `cyna` on
+Install Cyna 0.8.0 and QEMU for the architecture you want to run. Put `cyna` on
 your `PATH`, then clone the repository:
 
 ```sh
