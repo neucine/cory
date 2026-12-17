@@ -2,7 +2,7 @@
 set -eu
 
 CYNA="${CYNA:-cyna}"
-expected_version="${CYNA_EXPECT_VERSION:-0.9.3}"
+expected_version="${CYNA_EXPECT_VERSION:-0.9.4}"
 QEMU_TIMEOUT="${QEMU_TIMEOUT:-15}"
 
 if [ "$("$CYNA" version 2>&1)" != "cyna $expected_version" ]; then

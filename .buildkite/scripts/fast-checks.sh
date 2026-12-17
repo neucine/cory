@@ -8,7 +8,7 @@ if [[ -n "${CYNA:-}" && "${CYNA}" == */* ]]; then
   export PATH="$cyna_dir:$PATH"
 fi
 cyna_bin="${CYNA:-cyna}"
-expected_version="${CYNA_EXPECT_VERSION:-0.9.3}"
+expected_version="${CYNA_EXPECT_VERSION:-0.9.4}"
 test "$("$cyna_bin" version 2>&1)" = "cyna $expected_version" || { echo "Cyna $expected_version required" >&2; exit 1; }
 command -v qemu-system-aarch64 >/dev/null || { echo "qemu-system-aarch64 required" >&2; exit 1; }
 
